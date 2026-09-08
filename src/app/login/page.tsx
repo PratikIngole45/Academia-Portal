@@ -89,10 +89,11 @@ export default function LoginPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder={role === "student" ? "student@email.com" : "company@email.com"}
+                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="bg-secondary/30 border-white/10"
+                className="bg-white/5 border-white/10"
+                placeholder="name@example.com"
               />
             </div>
             <div className="space-y-2">
@@ -100,10 +101,10 @@ export default function LoginPage() {
               <Input
                 id="password"
                 type="password"
-                placeholder="••••••••"
+                required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="bg-secondary/30 border-white/10"
+                className="bg-white/5 border-white/10"
               />
             </div>
 
@@ -119,6 +120,31 @@ export default function LoginPage() {
               {isLoading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
+
+          {/* 
+          <div className="mt-8 pt-6 border-t border-white/10">
+            <p className="text-sm text-muted-foreground text-center mb-4">Other Portal Access</p>
+            <div className="grid grid-cols-2 gap-3">
+              <Link href="/roadmap" className="w-full">
+                <Button variant="outline" className="w-full border-white/10 text-xs">
+                  👨‍🏫 Academician Login
+                </Button>
+              </Link>
+              <Link href="/roadmap" className="w-full">
+                <Button variant="outline" className="w-full border-white/10 text-xs">
+                  🏛️ Institution Login
+                </Button>
+              </Link>
+            </div>
+          </div>
+          */}
+
+          <p className="text-center text-sm text-muted-foreground mt-6">
+            Don&apos;t have an account?{" "}
+            <Link href="/register" className="text-primary hover:underline">
+              Register here
+            </Link>
+          </p>
 
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">

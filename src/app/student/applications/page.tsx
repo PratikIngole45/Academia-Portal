@@ -116,6 +116,34 @@ export default function ApplicationsPage() {
                   </div>
                 </div>
 
+                {/* Action / Next Steps & AI Feedback */}
+                <div className="flex flex-col gap-4 items-end">
+                  {app.status === "applied" && (
+                    <Button variant="outline" className="border-white/10" disabled>Application Under Review</Button>
+                  )}
+                  {app.status === "shortlisted" && (
+                    <Button className="gradient-bg text-white">Complete Next Steps</Button>
+                  )}
+                  {app.status === "interview" && (
+                    <Button className="bg-purple-600 hover:bg-purple-700 text-white">Join Interview Link</Button>
+                  )}
+                  {app.status === "selected" && (
+                    <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">Accept Offer</Button>
+                  )}
+                  
+                  {app.status === "rejected" && app.feedback && (
+                    <div className="mt-2 p-3 rounded-lg bg-red-500/10 border border-red-500/20 max-w-sm">
+                      <div className="flex items-start gap-2">
+                        <span className="text-red-400 mt-0.5">✨</span>
+                        <div>
+                          <p className="text-xs font-semibold text-red-400 uppercase tracking-wider mb-1">AI Upskilling Insights</p>
+                          <p className="text-sm text-red-200/80 leading-relaxed">{app.feedback}</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
                 {/* Progress Pipeline */}
                 {app.status !== "rejected" && (
                   <div className="mt-4 flex items-center gap-1">

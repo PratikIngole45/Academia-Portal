@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { JOBS, APPLICATIONS } from "@/lib/data";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 
 export default function IndustryDashboard() {
   const { user, companyProfile } = useAuth();
@@ -35,6 +36,22 @@ export default function IndustryDashboard() {
     { label: "Shortlisted", value: companyApps.filter((a) => a.status === "shortlisted").length, icon: "⭐", color: "text-amber-400" },
   ];
 
+  // Prepare chart data
+  const pipelineData = [
+    { name: "Applied", count: companyApps.filter(a => a.status === "applied").length },
+    { name: "Shortlisted", count: companyApps.filter(a => a.status === "shortlisted").length },
+    { name: "Interview", count: companyApps.filter(a => a.status === "interview").length },
+    { name: "Selected", count: companyApps.filter(a => a.status === "selected").length },
+    { name: "Rejected", count: companyApps.filter(a => a.status === "rejected").length },
+  ];
+
+  const pieData = companyJobs.map(job => ({
+    name: job.title,
+    value: companyApps.filter(a => a.jobId === job.id).length
+  })).filter(d => d.value > 0);
+
+  const COLORS = ['#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8 relative">
       <div className="orb w-64 h-64 bg-purple-600 -top-10 -right-20" />
@@ -57,6 +74,57 @@ export default function IndustryDashboard() {
         </div>
       </div>
 
+      {/* Charts Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-slide-up stagger-2 mt-8">
+        <Card className="glass border-white/5">
+          <CardHeader>
+            <CardTitle>Application Pipeline</CardTitle>
+          </CardHeader>
+          <CardContent className="h-80">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={pipelineData} margin={{ top: 20, right: 30, left: 0, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#ffffff20" vertical={false} />
+                <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                <Tooltip 
+                  cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }}
+                  contentStyle={{ backgroundColor: 'rgba(0,0,0,0.8)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
+                />
+                <Bar dataKey="count" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        <Card className="glass border-white/5">
+          <CardHeader>
+            <CardTitle>Applications by Job</CardTitle>
+          </CardHeader>
+          <CardContent className="h-80">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={pieData}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={60}
+                  outerRadius={100}
+                  paddingAngle={5}
+                  dataKey="value"
+                >
+                  {pieData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip 
+                  contentStyle={{ backgroundColor: 'rgba(0,0,0,0.8)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 animate-slide-up stagger-1">
         {stats.map((stat, i) => (
@@ -71,42 +139,69 @@ export default function IndustryDashboard() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        {/* Active Jobs */}
-        <Card className="glass border-white/5 hover-glow animate-slide-up stagger-2">
-          <CardHeader>
-            <CardTitle className="text-base flex items-center justify-between">
-              Active Opportunities
-              <Link href="/industry/post">
-                <Button variant="ghost" size="sm" className="text-xs text-primary">+ New</Button>
-              </Link>
-            </CardTitle>
+        {/* Active Opportunities */}
+        <Card className="glass border-white/5 md:col-span-2 hover-glow animate-slide-up stagger-2">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle>Active Opportunities</CardTitle>
+            <Link href="/industry/post">
+              <Button variant="outline" size="sm" className="border-white/10">Manage All</Button>
+            </Link>
           </CardHeader>
-          <CardContent className="space-y-3">
-            {activeJobs.length > 0 ? activeJobs.map((job) => (
-              <div key={job.id} className="p-3 rounded-lg bg-secondary/20 border border-white/5 hover:bg-secondary/30 transition-colors">
-                <div className="flex items-center justify-between">
+          <CardContent>
+            <div className="space-y-4">
+              {activeJobs.length > 0 ? activeJobs.slice(0, 3).map((job) => (
+                <div key={job.id} className="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors gap-4">
                   <div>
-                    <h4 className="font-medium text-sm">{job.title}</h4>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      {job.applicationsCount} applicants · {job.openings} openings
-                    </p>
+                    <h3 className="font-semibold text-lg">{job.title}</h3>
+                    <div className="flex flex-wrap gap-2 mt-2">
+                      <Badge variant="outline" className="border-white/10">{job.type}</Badge>
+                      <Badge variant="outline" className="border-white/10">{job.mode}</Badge>
+                      <Badge variant="outline" className="border-white/10 text-muted-foreground">{job.applicationsCount} Applicants</Badge>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Badge variant="secondary" className="text-[10px] capitalize">{job.type}</Badge>
-                    <Link href="/industry/applicants">
-                      <Button variant="ghost" size="sm" className="text-xs text-primary h-7">
-                        View →
-                      </Button>
-                    </Link>
-                  </div>
+                  <Link href="/industry/applicants">
+                    <Button variant="secondary" className="w-full md:w-auto">View Applicants</Button>
+                  </Link>
+                </div>
+              )) : (
+                <p className="text-muted-foreground text-center py-4">No active opportunities.</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Learning & Mentorship Programs (Mock) */}
+        <Card className="glass border-white/5 md:col-span-2 hover-glow animate-slide-up stagger-3">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle>Learning & Mentorship Programs</CardTitle>
+            <Button variant="outline" size="sm" className="border-white/10">+ Create Program</Button>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="p-4 rounded-xl bg-gradient-to-br from-purple-500/10 to-transparent border border-purple-500/20">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-semibold text-lg text-purple-100">Cybersecurity Bootcamp</h3>
+                  <Badge className="bg-purple-500/20 text-purple-300">Active</Badge>
+                </div>
+                <p className="text-sm text-muted-foreground mb-4">4-week intensive training on network security and ethical hacking.</p>
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Enrolled: 124 Students</span>
+                  <span>Ends in 12 days</span>
                 </div>
               </div>
-            )) : (
-              <div className="text-center py-6 text-muted-foreground">
-                <p className="text-3xl mb-2">📋</p>
-                <p className="text-sm">No active opportunities yet</p>
+              
+              <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-500/10 to-transparent border border-emerald-500/20">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-semibold text-lg text-emerald-100">AyurTech AI Workshop</h3>
+                  <Badge className="bg-emerald-500/20 text-emerald-300">Draft</Badge>
+                </div>
+                <p className="text-sm text-muted-foreground mb-4">Integrating AI models with traditional Ayurvedic diagnostic methods.</p>
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Enrolled: 0 Students</span>
+                  <span>Starts next month</span>
+                </div>
               </div>
-            )}
+            </div>
           </CardContent>
         </Card>
 

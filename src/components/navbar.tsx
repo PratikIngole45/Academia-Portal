@@ -14,12 +14,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { NOTIFICATIONS } from "@/lib/data";
 
 const studentLinks = [
   { href: "/student/dashboard", label: "Dashboard" },
   { href: "/student/assessment", label: "Skill Assessment" },
   { href: "/student/profile", label: "Skill Profile" },
   { href: "/opportunities", label: "Opportunities" },
+  { href: "/student/programs", label: "Skill Programs" },
   { href: "/student/applications", label: "My Applications" },
   { href: "/student/portfolio", label: "Portfolio" },
 ];
@@ -36,6 +38,15 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
+
+  // Simple mock unread count logic
+  React.useEffect(() => {
+    if (user && user.role === "student") {
+      const myAlerts = NOTIFICATIONS.filter(n => n.userId === user.uid && !n.read);
+      setUnreadNotifications(myAlerts.length);
+    }
+  }, [user, mobileOpen]);
 
   const links = user?.role === "industry" ? industryLinks : studentLinks;
   const isLanding = pathname === "/";
@@ -83,6 +94,38 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             {user ? (
               <>
+                {/* Notifications Bell (Students Only) */}
+                {user.role === "student" && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger className="relative p-2 rounded-full hover:bg-white/10 transition-colors cursor-pointer mr-1">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                      </svg>
+                      {unreadNotifications > 0 && (
+                        <span className="absolute top-1 right-1 flex h-3 w-3 items-center justify-center rounded-full bg-red-500 text-[8px] font-bold text-white">
+                          {unreadNotifications}
+                        </span>
+                      )}
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-80 glass border-white/10 p-4">
+                      <h3 className="font-semibold mb-3">Notifications</h3>
+                      <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
+                        {NOTIFICATIONS.filter(n => n.userId === user.uid).length > 0 ? (
+                          NOTIFICATIONS.filter(n => n.userId === user.uid).slice().reverse().map(n => (
+                            <div key={n.id} className="text-sm p-3 rounded-lg bg-white/5 border border-white/5">
+                              <p className="font-medium">{n.title}</p>
+                              <p className="text-xs text-muted-foreground mt-1">{n.message}</p>
+                            </div>
+                          ))
+                        ) : (
+                          <p className="text-sm text-muted-foreground text-center py-4">No new notifications</p>
+                        )}
+                      </div>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+
                 {/* User Menu */}
                 <DropdownMenu>
                   <DropdownMenuTrigger className="relative h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">

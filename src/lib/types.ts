@@ -104,8 +104,19 @@ export interface Application {
   status: ApplicationStatus;
   matchScore: number; // 0-100
   coverLetter?: string;
+  feedback?: string; // AI Upskilling Feedback
   appliedAt: string;
   updatedAt: string;
+}
+
+export interface Notification {
+  id: string;
+  userId: string;
+  title: string;
+  message: string;
+  type: "success" | "warning" | "info";
+  read: boolean;
+  createdAt: string;
 }
 
 export type ApplicationStatus =

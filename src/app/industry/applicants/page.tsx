@@ -6,7 +6,7 @@ import { useAuth } from "@/lib/auth-context";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { APPLICATIONS, JOBS, STUDENTS } from "@/lib/data";
+import { APPLICATIONS, JOBS, STUDENTS, NOTIFICATIONS } from "@/lib/data";
 import { ApplicationStatus } from "@/lib/types";
 
 const statusConfig: Record<string, { color: string; bg: string }> = {
@@ -47,6 +47,30 @@ export default function ApplicantsPage() {
     if (app) {
       app.status = newStatus;
       app.updatedAt = new Date().toISOString();
+      
+      // Mock AI Feedback Generation on Reject
+      if (newStatus === "rejected") {
+        // Quick mock logic to guess gaps
+        const job = JOBS.find(j => j.id === app.jobId);
+        const gaps = job ? job.requiredSkills.slice(0, 2).join(" and ") : "core required skills";
+        app.feedback = `To improve your chances next time, focus on mastering ${gaps}. Building a small project with these will make your profile stand out!`;
+      }
+      
+      // Push Smart Notification
+      if (newStatus !== "applied") {
+        NOTIFICATIONS.push({
+          id: `notif-${Date.now()}`,
+          userId: app.studentId,
+          title: `Application Update: ${app.jobTitle}`,
+          message: newStatus === "rejected" 
+            ? `Your application was reviewed. We have some feedback for you.` 
+            : `Great news! Your application was moved to ${newStatus}.`,
+          type: newStatus === "rejected" ? "warning" : "success",
+          read: false,
+          createdAt: new Date().toISOString()
+        });
+      }
+
       // Force re-render
       setFilter(filter);
       // Just a dummy state update to force re-render since we mutated

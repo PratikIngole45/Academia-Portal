@@ -286,6 +286,58 @@ export default function PortfolioPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Document Vault (Mock) */}
+        <Card className="glass border-white/5 md:col-span-2">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <span>📁</span> Secure Document Vault
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="border border-dashed border-white/20 rounded-xl p-6 flex flex-col items-center justify-center text-center hover:bg-white/5 transition-colors cursor-pointer print-hide">
+                <div className="p-3 bg-purple-500/10 text-purple-400 rounded-full mb-3">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </div>
+                <h4 className="font-medium text-sm">Upload Updated Resume</h4>
+                <p className="text-xs text-muted-foreground mt-1">PDF, DOCX up to 5MB</p>
+              </div>
+
+              <div className="border border-dashed border-white/20 rounded-xl p-6 flex flex-col items-center justify-center text-center hover:bg-white/5 transition-colors cursor-pointer print-hide">
+                <div className="p-3 bg-emerald-500/10 text-emerald-400 rounded-full mb-3">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                </div>
+                <h4 className="font-medium text-sm">Upload Verified Certificate</h4>
+                <p className="text-xs text-muted-foreground mt-1">PDF, JPG, PNG up to 5MB</p>
+              </div>
+
+              {/* Uploaded Documents List */}
+              <div className="md:col-span-2 mt-4 space-y-2">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10">
+                  <div className="flex items-center gap-3">
+                    <span className="text-purple-400">📄</span>
+                    <div>
+                      <p className="text-sm font-medium">Resume_2024.pdf</p>
+                      <p className="text-xs text-muted-foreground">Uploaded 2 days ago • 1.2 MB</p>
+                    </div>
+                  </div>
+                  <Button variant="ghost" size="sm" className="h-8 text-xs">View</Button>
+                </div>
+                <div className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10">
+                  <div className="flex items-center gap-3">
+                    <span className="text-emerald-400">📜</span>
+                    <div>
+                      <p className="text-sm font-medium">AWS_Certified_Practitioner.pdf</p>
+                      <p className="text-xs text-muted-foreground">Verified Certificate • 2.4 MB</p>
+                    </div>
+                  </div>
+                  <Badge className="bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30">Verified</Badge>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

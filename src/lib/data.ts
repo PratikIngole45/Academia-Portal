@@ -670,3 +670,8 @@ export const SKILL_QUESTIONNAIRE: SkillQuestion[] = [
     type: "rating",
   },
 ];
+
+// ---- NOTIFICATIONS ----
+import { Notification } from "./types";
+export const NOTIFICATIONS: Notification[] = [];
+
