@@ -1,0 +1,166 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/lib/auth-context";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+
+const studentLinks = [
+  { href: "/student/dashboard", label: "Dashboard" },
+  { href: "/student/assessment", label: "Skill Assessment" },
+  { href: "/student/profile", label: "Skill Profile" },
+  { href: "/opportunities", label: "Opportunities" },
+  { href: "/student/applications", label: "My Applications" },
+  { href: "/student/portfolio", label: "Portfolio" },
+];
+
+const industryLinks = [
+  { href: "/industry/dashboard", label: "Dashboard" },
+  { href: "/industry/post", label: "Post Opportunity" },
+  { href: "/industry/applicants", label: "Applicants" },
+  { href: "/industry/profile", label: "Company Profile" },
+];
+
+export default function Navbar() {
+  const { user, logout } = useAuth();
+  const pathname = usePathname();
+  const router = useRouter();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const links = user?.role === "industry" ? industryLinks : studentLinks;
+  const isLanding = pathname === "/";
+
+  const handleLogout = () => {
+    logout();
+    router.push("/");
+  };
+
+  return (
+    <nav className="sticky top-0 z-50 glass border-b border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link href={user ? (user.role === "student" ? "/student/dashboard" : "/industry/dashboard") : "/"} className="flex items-center gap-2 group">
+            <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center text-white font-bold text-sm group-hover:scale-110 transition-transform">
+              A
+            </div>
+            <span className="font-bold text-lg hidden sm:block">
+              <span className="gradient-text">Academia</span>
+              <span className="text-muted-foreground font-normal ml-1">Portal</span>
+            </span>
+          </Link>
+
+          {/* Desktop Nav Links */}
+          {user && (
+            <div className="hidden md:flex items-center gap-1">
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                    pathname === link.href || pathname.startsWith(link.href + "/")
+                      ? "text-primary bg-primary/10"
+                      : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          )}
+
+          {/* Right Side */}
+          <div className="flex items-center gap-3">
+            {user ? (
+              <>
+                {/* User Menu */}
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="relative h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+                    <Avatar className="h-9 w-9 border border-primary/20">
+                      <AvatarFallback className="gradient-bg text-white text-sm font-semibold">
+                        {user.displayName.charAt(0).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56 glass border-white/10">
+                    <div className="px-3 py-2">
+                      <p className="text-sm font-medium">{user.displayName}</p>
+                      <p className="text-xs text-muted-foreground">{user.email}</p>
+                      <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded-full gradient-bg text-white">
+                        {user.role === "student" ? "Student" : "Industry"}
+                      </span>
+                    </div>
+                    <DropdownMenuSeparator className="bg-white/10" />
+                    <DropdownMenuItem
+                      onClick={() => router.push("/settings")}
+                      className="cursor-pointer"
+                    >
+                      Settings
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator className="bg-white/10" />
+                    <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-red-400">
+                      Log out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
+                {/* Mobile Menu */}
+                <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+                  <SheetTrigger className="md:hidden p-2 rounded-md hover:bg-white/10 transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M3 12h18M3 6h18M3 18h18" />
+                    </svg>
+                  </SheetTrigger>
+                  <SheetContent side="right" className="glass border-white/10 w-72">
+                    <div className="mt-8 flex flex-col gap-2">
+                      {links.map((link) => (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={`px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                            pathname === link.href
+                              ? "text-primary bg-primary/10"
+                              : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                          }`}
+                        >
+                          {link.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </SheetContent>
+                </Sheet>
+              </>
+            ) : (
+              /* Landing page buttons */
+              !isLanding ? null : (
+                <div className="flex items-center gap-2">
+                  <Link href="/login">
+                    <Button variant="ghost" className="text-sm">
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link href="/register">
+                    <Button className="gradient-bg text-white text-sm hover:opacity-90 transition-opacity">
+                      Get Started
+                    </Button>
+                  </Link>
+                </div>
+              )
+            )}
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
