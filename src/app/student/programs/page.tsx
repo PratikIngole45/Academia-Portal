@@ -1,14 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
+import { BookOpen, Wrench, Award, Handshake } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
+interface Program {
+  id: number;
+  title: string;
+  company: string;
+  duration: string;
+  type: string;
+  tags: string[];
+  enrolled: boolean;
+}
+
 export default function SkillProgramsPage() {
   const [activeTab, setActiveTab] = useState("all");
 
-  const programs = [
+  const programs: Program[] = [
     {
       id: 1,
       title: "Cybersecurity Bootcamp",
@@ -62,127 +73,148 @@ export default function SkillProgramsPage() {
       type: "Mentorship",
       tags: ["System Design", "Leadership"],
       enrolled: false,
-    }
+    },
   ];
 
-  const myEnrollments = programs.filter(p => p.enrolled);
-  const workshops = programs.filter(p => p.type === "Workshop");
-  const certifications = programs.filter(p => p.type === "Certification");
-  const mentorships = programs.filter(p => p.type === "Mentorship");
+  const myEnrollments = programs.filter((p) => p.enrolled);
+  const workshops = programs.filter((p) => p.type === "Workshop");
+  const certifications = programs.filter((p) => p.type === "Certification");
+  const mentorships = programs.filter((p) => p.type === "Mentorship");
 
-  const ProgramCard = ({ prog }: { prog: any }) => (
-    <Card className="glass border-white/5 hover-glow transition-all flex flex-col h-full">
-      <CardHeader>
-        <div className="flex justify-between items-start mb-2">
-          <Badge variant="outline" className="border-white/10">{prog.type}</Badge>
-          {prog.enrolled && <Badge className="bg-emerald-500/20 text-emerald-400">Enrolled</Badge>}
+  const ProgramCard = ({ prog }: { prog: Program }) => (
+    <Card className="bg-card border-border flex flex-col h-full">
+      <CardHeader className="pb-3">
+        <div className="flex justify-between items-center gap-2 mb-2">
+          <Badge variant="outline" className="text-xs">
+            {prog.type}
+          </Badge>
+          {prog.enrolled && (
+            <Badge className="bg-primary/15 text-primary border-primary/20 text-xs">
+              Enrolled
+            </Badge>
+          )}
         </div>
-        <CardTitle className="text-xl">{prog.title}</CardTitle>
-        <p className="text-sm text-muted-foreground">by {prog.company}</p>
+        <CardTitle className="text-base font-medium">{prog.title}</CardTitle>
+        <p className="text-sm text-muted-foreground">{prog.company}</p>
       </CardHeader>
-      <CardContent className="flex flex-col flex-grow justify-between">
-        <div>
-          <p className="text-sm text-muted-foreground mb-4">
+      <CardContent className="flex flex-col flex-grow justify-between gap-4">
+        <div className="space-y-3">
+          <p className="text-xs font-mono text-muted-foreground">
             Duration: {prog.duration}
           </p>
-          <div className="flex flex-wrap gap-2 mb-6">
-            {prog.tags.map((tag: string) => (
-              <Badge key={tag} variant="secondary" className="bg-white/5">{tag}</Badge>
+          <div className="flex flex-wrap gap-1.5">
+            {prog.tags.map((tag) => (
+              <Badge key={tag} variant="secondary" className="text-xs">
+                {tag}
+              </Badge>
             ))}
           </div>
         </div>
-        <Button 
-          className={`w-full ${prog.enrolled ? "bg-white/10 text-white hover:bg-white/20 cursor-pointer" : "gradient-bg text-white cursor-pointer"}`}
+        <Button
+          variant={prog.enrolled ? "outline" : "default"}
+          className="w-full"
         >
-          {prog.enrolled ? "Go to Course" : "Enroll Now"}
+          {prog.enrolled ? "Go to course" : "Enroll now"}
         </Button>
       </CardContent>
     </Card>
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 space-y-8 relative">
-      <div className="orb w-96 h-96 bg-blue-600 -top-20 -left-20" />
-      <div className="orb w-72 h-72 bg-emerald-600 bottom-0 right-0" />
-
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 animate-slide-up">
-        <div>
-          <h1 className="text-3xl font-bold">
-            <span className="gradient-text">Industry Learning Programs</span>
-          </h1>
-          <p className="text-muted-foreground mt-1">Upskill yourself with courses and workshops hosted directly by top companies.</p>
-        </div>
+      <div className="animate-slide-up">
+        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight">
+          Industry learning programs
+        </h1>
+        <p className="text-sm text-muted-foreground mt-1">
+          Courses, workshops, and mentorships hosted by partner organizations
+        </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap items-center gap-2 mb-8 animate-slide-up bg-white/5 p-1 rounded-xl w-fit">
-        {["all", "my-enrollments", "workshops", "certifications", "mentorships"].map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors capitalize ${
-              activeTab === tab
-                ? "bg-primary/20 text-primary"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/5"
-            }`}
-          >
-            {tab.replace("-", " ")}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center gap-1 bg-secondary p-1 rounded-lg border border-border w-fit">
+        {["all", "my-enrollments", "workshops", "certifications", "mentorships"].map(
+          (tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setActiveTab(tab)}
+              className={`h-8 px-3 rounded-md text-xs sm:text-sm font-medium transition-colors capitalize ${
+                activeTab === tab
+                  ? "bg-card text-foreground border border-border"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {tab.replace("-", " ")}
+            </button>
+          )
+        )}
       </div>
 
       {/* My Enrollments Section */}
-      {(activeTab === "all" || activeTab === "my-enrollments") && myEnrollments.length > 0 && (
-        <section className="animate-slide-up stagger-1 mb-12">
-          <div className="flex items-center gap-2 mb-6 border-b border-white/10 pb-2">
-            <span className="text-xl">📚</span>
-            <h2 className="text-2xl font-semibold">My Active Enrollments</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {myEnrollments.map(prog => <ProgramCard key={prog.id} prog={prog} />)}
-          </div>
-        </section>
-      )}
+      {(activeTab === "all" || activeTab === "my-enrollments") &&
+        myEnrollments.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-border">
+              <BookOpen className="size-4 text-muted-foreground" strokeWidth={1.5} />
+              <h2 className="text-lg font-medium">My active enrollments</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {myEnrollments.map((prog) => (
+                <ProgramCard key={prog.id} prog={prog} />
+              ))}
+            </div>
+          </section>
+        )}
 
       {/* Workshops Section */}
-      {(activeTab === "all" || activeTab === "workshops") && workshops.length > 0 && (
-        <section className="animate-slide-up stagger-2 mb-12">
-          <div className="flex items-center gap-2 mb-6 border-b border-white/10 pb-2">
-            <span className="text-xl">🛠️</span>
-            <h2 className="text-2xl font-semibold">Workshops & Bootcamps</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {workshops.map(prog => <ProgramCard key={prog.id} prog={prog} />)}
-          </div>
-        </section>
-      )}
+      {(activeTab === "all" || activeTab === "workshops") &&
+        workshops.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-border">
+              <Wrench className="size-4 text-muted-foreground" strokeWidth={1.5} />
+              <h2 className="text-lg font-medium">Workshops & bootcamps</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {workshops.map((prog) => (
+                <ProgramCard key={prog.id} prog={prog} />
+              ))}
+            </div>
+          </section>
+        )}
 
       {/* Certifications Section */}
-      {(activeTab === "all" || activeTab === "certifications") && certifications.length > 0 && (
-        <section className="animate-slide-up stagger-3 mb-12">
-          <div className="flex items-center gap-2 mb-6 border-b border-white/10 pb-2">
-            <span className="text-xl">📜</span>
-            <h2 className="text-2xl font-semibold">Industry Certifications</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {certifications.map(prog => <ProgramCard key={prog.id} prog={prog} />)}
-          </div>
-        </section>
-      )}
+      {(activeTab === "all" || activeTab === "certifications") &&
+        certifications.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-border">
+              <Award className="size-4 text-muted-foreground" strokeWidth={1.5} />
+              <h2 className="text-lg font-medium">Industry certifications</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {certifications.map((prog) => (
+                <ProgramCard key={prog.id} prog={prog} />
+              ))}
+            </div>
+          </section>
+        )}
 
       {/* Mentorship Section */}
-      {(activeTab === "all" || activeTab === "mentorships") && mentorships.length > 0 && (
-        <section className="animate-slide-up stagger-4 mb-12">
-          <div className="flex items-center gap-2 mb-6 border-b border-white/10 pb-2">
-            <span className="text-xl">🤝</span>
-            <h2 className="text-2xl font-semibold">Mentorship Programs</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {mentorships.map(prog => <ProgramCard key={prog.id} prog={prog} />)}
-          </div>
-        </section>
-      )}
+      {(activeTab === "all" || activeTab === "mentorships") &&
+        mentorships.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-border">
+              <Handshake className="size-4 text-muted-foreground" strokeWidth={1.5} />
+              <h2 className="text-lg font-medium">Mentorship programs</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {mentorships.map((prog) => (
+                <ProgramCard key={prog.id} prog={prog} />
+              ))}
+            </div>
+          </section>
+        )}
     </div>
   );
 }

@@ -2,13 +2,14 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { Search, MapPin, Check } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { JOBS } from "@/lib/data";
-import { getRecommendedJobs, getMatchLabel } from "@/lib/matching";
+import { getRecommendedJobs } from "@/lib/matching";
 
 const jobTypes = ["all", "internship", "full-time", "part-time", "contract"];
 const modes = ["all", "remote", "onsite", "hybrid"];
@@ -50,59 +51,58 @@ export default function OpportunitiesPage() {
   const displayJobs = showRecommended && recommendedJobs ? recommendedJobs : null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 space-y-6 relative">
-      <div className="orb w-64 h-64 bg-indigo-600 -top-10 right-0" />
-
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Header */}
       <div className="animate-slide-up">
-        <h1 className="text-3xl font-bold">
-          <span className="gradient-text">Opportunities</span>
+        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight">
+          Opportunities
         </h1>
-        <p className="text-muted-foreground mt-1">
+        <p className="text-sm text-muted-foreground mt-1">
           {user?.role === "student"
-            ? "Discover internships and jobs matched to your skills"
-            : "Browse all available opportunities"}
+            ? "Internships and roles matched against your skill profile"
+            : "Browse active internships and job openings"}
         </p>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-col md:flex-row gap-4 animate-slide-up stagger-1">
-        <div className="flex-1">
+      <div className="flex flex-col md:flex-row gap-3 animate-fade-in">
+        <div className="relative flex-1">
+          <Search
+            className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            strokeWidth={1.5}
+          />
           <Input
-            placeholder="Search by title, company, skill, or location..."
+            placeholder="Search by title, company, skill, or location"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="bg-secondary/30 border-white/10"
+            className="pl-9"
           />
         </div>
         <div className="flex gap-2 flex-wrap">
-          {/* Type Filter */}
           {jobTypes.map((type) => (
             <Button
               key={type}
               variant={typeFilter === type ? "default" : "outline"}
               size="sm"
               onClick={() => setTypeFilter(type)}
-              className={typeFilter === type ? "gradient-bg text-white" : "border-white/10 text-xs"}
             >
-              {type === "all" ? "All Types" : type.charAt(0).toUpperCase() + type.slice(1)}
+              {type === "all" ? "All types" : type.charAt(0).toUpperCase() + type.slice(1)}
             </Button>
           ))}
         </div>
       </div>
 
       {/* Mode Filter + Recommended Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-3 animate-slide-up stagger-2">
-        <div className="flex gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex gap-2 flex-wrap">
           {modes.map((mode) => (
             <Button
               key={mode}
               variant={modeFilter === mode ? "default" : "outline"}
               size="sm"
               onClick={() => setModeFilter(mode)}
-              className={modeFilter === mode ? "gradient-bg text-white" : "border-white/10 text-xs"}
             >
-              {mode === "all" ? "All Modes" : mode.charAt(0).toUpperCase() + mode.slice(1)}
+              {mode === "all" ? "All modes" : mode.charAt(0).toUpperCase() + mode.slice(1)}
             </Button>
           ))}
         </div>
@@ -111,90 +111,111 @@ export default function OpportunitiesPage() {
             variant={showRecommended ? "default" : "outline"}
             size="sm"
             onClick={() => setShowRecommended(!showRecommended)}
-            className={showRecommended ? "bg-emerald-600 text-white hover:bg-emerald-700" : "border-white/10"}
           >
-            {showRecommended ? "✓ Showing Recommended" : "Show Recommended"}
+            {showRecommended && <Check className="size-3.5" strokeWidth={2} />}
+            {showRecommended ? "Showing recommended" : "Show recommended"}
           </Button>
         )}
       </div>
 
       {/* Results Count */}
-      <div className="text-sm text-muted-foreground">
+      <div className="text-xs font-mono text-muted-foreground tabular">
         {displayJobs
-          ? `${displayJobs.length} opportunities matched to your skills`
-          : `${filteredJobs.length} opportunities found`}
+          ? `${displayJobs.length} matched opportunities`
+          : `${filteredJobs.length} opportunities`}
       </div>
 
       {/* Job Cards */}
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
         {(displayJobs
-          ? displayJobs.map((r) => ({ ...r.job, _matchScore: r.matchScore, _matchedSkills: r.matchedSkills, _missingSkills: r.missingSkills }))
-          : filteredJobs.map((j) => ({ ...j, _matchScore: 0, _matchedSkills: [] as string[], _missingSkills: [] as string[] }))
-        ).map((job) => {
-          const match = getMatchLabel(job._matchScore);
-          return (
-            <Link key={job.id} href={`/opportunities/${job.id}`}>
-              <Card className="glass border-white/5 hover-glow transition-all cursor-pointer h-full group">
-                <CardContent className="p-5">
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="w-11 h-11 rounded-xl gradient-bg flex items-center justify-center text-white font-bold text-sm shrink-0">
+          ? displayJobs.map((r) => ({
+              ...r.job,
+              _matchScore: r.matchScore,
+              _matchedSkills: r.matchedSkills,
+              _missingSkills: r.missingSkills,
+            }))
+          : filteredJobs.map((j) => ({
+              ...j,
+              _matchScore: 0,
+              _matchedSkills: [] as string[],
+              _missingSkills: [] as string[],
+            }))
+        ).map((job) => (
+          <Link key={job.id} href={`/opportunities/${job.id}`} className="block h-full">
+            <Card className="bg-card border-border hover:border-foreground/20 transition-colors cursor-pointer h-full group">
+              <CardContent className="p-5 flex flex-col justify-between h-full gap-4">
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center text-foreground font-mono font-medium text-sm shrink-0">
                       {job.companyName.charAt(0)}
                     </div>
-                    <div className="flex flex-col items-end gap-1">
+                    <div className="flex items-center gap-2">
                       {job._matchScore > 0 && (
-                        <Badge className={`${match.bgColor} ${match.color} border-0 text-xs`}>
-                          {job._matchScore}% Match
-                        </Badge>
+                        <span className="text-xs font-mono font-medium text-primary tabular">
+                          {job._matchScore}% match
+                        </span>
                       )}
-                      <Badge variant="secondary" className="text-[10px] capitalize">
+                      <Badge variant="secondary" className="text-xs capitalize">
                         {job.type}
                       </Badge>
                     </div>
                   </div>
 
-                  <h3 className="font-semibold mb-1 group-hover:text-primary transition-colors">
-                    {job.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-3">{job.companyName}</p>
+                  <div>
+                    <h3 className="font-medium text-base group-hover:text-primary transition-colors">
+                      {job.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-0.5">{job.companyName}</p>
+                  </div>
 
-                  {/* Required Skills */}
-                  <div className="flex flex-wrap gap-1 mb-3">
-                    {job.requiredSkills.slice(0, 4).map((skill) => (
-                      <Badge
-                        key={skill}
-                        variant="secondary"
-                        className={`text-[10px] ${
-                          job._matchedSkills.includes(skill)
-                            ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/10"
-                            : "bg-secondary/50"
-                        }`}
-                      >
-                        {job._matchedSkills.includes(skill) ? "✓ " : ""}{skill}
-                      </Badge>
-                    ))}
+                  <div className="flex flex-wrap gap-1.5">
+                    {job.requiredSkills.slice(0, 4).map((skill) => {
+                      const matched = job._matchedSkills.includes(skill);
+                      return (
+                        <Badge
+                          key={skill}
+                          variant="secondary"
+                          className={`text-xs ${
+                            matched
+                              ? "bg-primary/15 text-primary border-primary/20"
+                              : "bg-secondary text-muted-foreground"
+                          }`}
+                        >
+                          {matched && <Check className="size-3" strokeWidth={2} />}
+                          {skill}
+                        </Badge>
+                      );
+                    })}
                     {job.requiredSkills.length > 4 && (
-                      <Badge variant="secondary" className="text-[10px]">
+                      <Badge variant="secondary" className="text-xs font-mono tabular">
                         +{job.requiredSkills.length - 4}
                       </Badge>
                     )}
                   </div>
+                </div>
 
-                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-white/5">
-                    <span>📍 {job.location}</span>
-                    <span>{job.stipend || job.salary || job.mode}</span>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          );
-        })}
+                <div className="flex items-center justify-between text-xs text-muted-foreground pt-3 border-t border-border">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="size-3.5" strokeWidth={1.5} />
+                    {job.location}
+                  </span>
+                  <span className="font-mono tabular">
+                    {job.stipend || job.salary || job.mode}
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+        ))}
       </div>
 
       {filteredJobs.length === 0 && !displayJobs && (
-        <div className="text-center py-16">
-          <span className="text-5xl mb-4 block">🔍</span>
-          <h3 className="text-xl font-semibold mb-2">No opportunities found</h3>
-          <p className="text-muted-foreground">Try adjusting your search or filters</p>
+        <div className="text-center py-16 border border-border rounded-xl bg-card">
+          <Search className="size-8 text-muted-foreground mx-auto mb-3" strokeWidth={1.5} />
+          <h3 className="text-base font-medium mb-1">No opportunities found</h3>
+          <p className="text-sm text-muted-foreground">
+            Try adjusting your search query or filters
+          </p>
         </div>
       )}
     </div>

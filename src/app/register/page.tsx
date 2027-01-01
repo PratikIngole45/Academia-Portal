@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { GraduationCap, Building2 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -46,54 +47,54 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 relative">
-      <div className="orb w-80 h-80 bg-purple-600 -top-20 right-0" />
-      <div className="orb w-64 h-64 bg-indigo-600 bottom-0 -left-20" />
-
-      <Card className="w-full max-w-md glass border-white/10 animate-scale-in">
+    <div className="min-h-[calc(100vh-3.5rem)] flex items-center justify-center px-4 py-12">
+      <Card className="w-full max-w-md bg-card border-border animate-slide-up">
         <CardHeader className="text-center pb-2">
-          <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">
-            A
+          <div className="w-10 h-10 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-mono font-semibold text-sm mx-auto mb-3">
+            AP
           </div>
-          <CardTitle className="text-2xl">Create Account</CardTitle>
-          <CardDescription>Join the Academia-Industry collaboration platform</CardDescription>
+          <CardTitle className="text-xl font-medium">Create an account</CardTitle>
+          <CardDescription>Register as a student or industry partner</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           {/* Role Toggle */}
-          <div className="flex rounded-xl bg-secondary/50 p-1 mb-6">
+          <div className="grid grid-cols-2 rounded-lg bg-secondary p-1 mb-6 border border-border">
             <button
+              type="button"
               onClick={() => setRole("student")}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
+              className={`h-8 rounded-md text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors ${
                 role === "student"
-                  ? "gradient-bg text-white shadow-md"
+                  ? "bg-card text-foreground border border-border"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              🎓 Student
+              <GraduationCap className="size-4" strokeWidth={1.5} />
+              Student
             </button>
             <button
+              type="button"
               onClick={() => setRole("industry")}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
+              className={`h-8 rounded-md text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors ${
                 role === "industry"
-                  ? "gradient-bg text-white shadow-md"
+                  ? "bg-card text-foreground border border-border"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              🏢 Industry
+              <Building2 className="size-4" strokeWidth={1.5} />
+              Industry
             </button>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="name">
-                {role === "student" ? "Full Name" : "Company Name"}
+                {role === "student" ? "Full name" : "Company name"}
               </Label>
               <Input
                 id="name"
                 placeholder={role === "student" ? "Aarav Sharma" : "TechNova Solutions"}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="bg-secondary/30 border-white/10"
               />
             </div>
             <div className="space-y-2">
@@ -104,7 +105,6 @@ export default function RegisterPage() {
                 placeholder={role === "student" ? "student@email.com" : "hr@company.com"}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="bg-secondary/30 border-white/10"
               />
             </div>
             <div className="space-y-2">
@@ -112,32 +112,26 @@ export default function RegisterPage() {
               <Input
                 id="reg-password"
                 type="password"
-                placeholder="••••••••"
+                placeholder="At least 6 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="bg-secondary/30 border-white/10"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="confirm-password">Confirm Password</Label>
+              <Label htmlFor="confirm-password">Confirm password</Label>
               <Input
                 id="confirm-password"
                 type="password"
-                placeholder="••••••••"
+                placeholder="Re-enter password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="bg-secondary/30 border-white/10"
               />
             </div>
 
             {error && <p className="text-sm text-destructive">{error}</p>}
 
-            <Button
-              type="submit"
-              className="w-full gradient-bg text-white hover:opacity-90 transition-opacity"
-              disabled={isLoading}
-            >
-              {isLoading ? "Creating Account..." : "Create Account"}
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? "Creating account..." : "Create account"}
             </Button>
           </form>
 

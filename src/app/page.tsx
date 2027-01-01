@@ -1,272 +1,328 @@
 "use client";
 
 import Link from "next/link";
+import {
+  ClipboardCheck,
+  Compass,
+  Briefcase,
+  FolderKanban,
+  Building2,
+  GraduationCap,
+  Check,
+  ArrowRight,
+  Stethoscope,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
-const features = [
+const capabilities = [
   {
-    icon: "🎯",
-    title: "Skill Assessment",
+    icon: ClipboardCheck,
+    title: "Skill assessment",
     description:
-      "Take industry-designed questionnaires to evaluate your technical and soft skills. Get a comprehensive skill profile with gap analysis.",
+      "Evaluate technical, analytical, and domain skills through structured questionnaires with automatic gap reporting.",
   },
   {
-    icon: "🗺️",
-    title: "Skill Mapping",
+    icon: Compass,
+    title: "Role matching",
     description:
-      "Discover the perfect career path based on your skills. Our matching engine recommends roles and industries aligned with your profile.",
+      "Compare your verified skill scores against live internship and job requirements to see exact fit percentages.",
   },
   {
-    icon: "💼",
-    title: "Internships & Jobs",
+    icon: Briefcase,
+    title: "Internships and jobs",
     description:
-      "Browse opportunities posted directly by industries. Apply with one click and track your application status in real-time.",
+      "Browse roles posted directly by partner organizations, apply in one click, and follow every stage of review.",
   },
   {
-    icon: "📊",
-    title: "Digital Portfolio",
+    icon: FolderKanban,
+    title: "Digital portfolio",
     description:
-      "Showcase your verified skills, certifications, projects, and achievements in a professional digital portfolio.",
+      "Maintain a structured record of projects, certifications, and assessed skills ready to share or print.",
   },
   {
-    icon: "🤝",
-    title: "Industry Connect",
+    icon: Building2,
+    title: "Industry pipeline",
     description:
-      "Industries can post opportunities, review skill-matched candidates, and manage the entire recruitment pipeline.",
+      "Publish openings, inspect skill-matched candidates, and move applicants from shortlisted to selected.",
   },
   {
-    icon: "🎓",
-    title: "AYUSH Integration",
+    icon: Stethoscope,
+    title: "AYUSH domains",
     description:
-      "Specialized skill domains for Ayurveda, Yoga, Naturopathy, Unani, and Siddha medicine career paths.",
+      "Includes dedicated tracks for Ayurveda, Yoga, Naturopathy, Unani, and Siddha clinical and research roles.",
   },
-];
-
-const stats = [
-  { value: "10+", label: "Industry Partners" },
-  { value: "25+", label: "Active Opportunities" },
-  { value: "30+", label: "Registered Students" },
-  { value: "95%", label: "Skill Match Rate" },
 ];
 
 const workflow = [
-  { step: "01", title: "Register", desc: "Create your account as a Student or Industry partner" },
-  { step: "02", title: "Assess Skills", desc: "Complete the skill questionnaire to build your profile" },
-  { step: "03", title: "Get Matched", desc: "Receive AI-powered recommendations for opportunities" },
-  { step: "04", title: "Apply & Track", desc: "Apply to matched roles and track your progress" },
+  {
+    step: "01",
+    title: "Register",
+    desc: "Create a student or industry partner account",
+  },
+  {
+    step: "02",
+    title: "Assess skills",
+    desc: "Complete the skill questionnaire to build your profile",
+  },
+  {
+    step: "03",
+    title: "Review matches",
+    desc: "See roles ranked by required and preferred skill overlap",
+  },
+  {
+    step: "04",
+    title: "Apply and track",
+    desc: "Submit applications and follow status updates in real time",
+  },
 ];
+
+const previewMatchedSkills = ["React", "TypeScript", "Next.js", "REST APIs"];
 
 export default function LandingPage() {
   return (
-    <div className="relative overflow-hidden">
-      {/* Background orbs */}
-      <div className="orb w-96 h-96 bg-indigo-600 top-20 -left-48" />
-      <div className="orb w-80 h-80 bg-purple-600 top-60 right-0" />
-      <div className="orb w-64 h-64 bg-blue-600 bottom-20 left-1/3" />
-
+    <div className="bg-background text-foreground">
       {/* ========== HERO SECTION ========== */}
-      <section className="relative pt-20 pb-32 px-4">
-        <div className="max-w-6xl mx-auto text-center">
-          <Badge variant="secondary" className="mb-6 px-4 py-1.5 text-sm border border-primary/20">
-            🏆 Smart India Hackathon 2026 — Problem #26044
-          </Badge>
-
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 animate-slide-up">
-            Bridging{" "}
-            <span className="gradient-text">Academia</span>
-            <br />
-            &{" "}
-            <span className="gradient-text">Industry</span>
-          </h1>
-
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-slide-up stagger-1">
-            A centralized platform for skill mapping, internships, and placements.
-            Connecting students, industries, and institutions through intelligent
-            skill-based matching.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up stagger-2">
-            <Link href="/register">
-              <Button size="lg" className="gradient-bg text-white text-lg px-8 py-6 hover:opacity-90 hover:scale-105 transition-all duration-300 shadow-lg shadow-indigo-500/25">
-                Get Started Free
-              </Button>
-            </Link>
-            <Link href="/login">
-              <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-primary/20 hover:bg-primary/5 transition-all">
-                Sign In →
-              </Button>
-            </Link>
-          </div>
-
-          {/* Hero visual - glowing card */}
-          <div className="mt-16 relative max-w-4xl mx-auto animate-fade-in stagger-3">
-            <div className="glass rounded-2xl p-8 hover-glow">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {stats.map((stat, i) => (
-                  <div key={i} className="text-center">
-                    <div className="text-3xl md:text-4xl font-bold gradient-text mb-1">
-                      {stat.value}
-                    </div>
-                    <div className="text-sm text-muted-foreground">{stat.label}</div>
-                  </div>
-                ))}
+      <section className="border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Left: Calm, specific copy */}
+            <div className="lg:col-span-7 space-y-6 animate-slide-up">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                <span>Academia–Industry Collaboration Platform</span>
               </div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-medium tracking-tight leading-[1.06]">
+                Skill mapping and internship matching for students and industry
+              </h1>
+
+              <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
+                Assess technical and AYUSH domain competencies, compare profiles against
+                live role requirements, and manage applications in one place.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link href="/register">
+                  <Button size="lg">
+                    Create account
+                    <ArrowRight className="size-4" strokeWidth={1.5} />
+                  </Button>
+                </Link>
+                <Link href="/opportunities">
+                  <Button size="lg" variant="outline">
+                    Browse opportunities
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: Real-data product match preview */}
+            <div className="lg:col-span-5 animate-fade-in">
+              <Card className="bg-card border-border">
+                <CardContent className="p-6 space-y-5">
+                  <div className="flex items-start justify-between gap-4 pb-4 border-b border-border">
+                    <div>
+                      <p className="text-xs font-mono text-muted-foreground">
+                        Skill match preview
+                      </p>
+                      <h2 className="text-base font-medium mt-1">
+                        Full-Stack Developer Intern
+                      </h2>
+                      <p className="text-sm text-muted-foreground">
+                        TechNova Solutions · Bengaluru · Hybrid
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="text-2xl font-mono font-medium text-primary tabular">
+                        92%
+                      </div>
+                      <p className="text-xs text-muted-foreground">Match</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-muted-foreground">Candidate profile</span>
+                      <span className="font-medium text-foreground">
+                        Aarav Sharma · B.Tech CS
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <p className="text-xs text-muted-foreground">
+                        Verified skill overlap
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {previewMatchedSkills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary text-xs text-foreground border border-border"
+                          >
+                            <Check className="size-3 text-primary" strokeWidth={2} />
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground font-mono tabular">
+                    <span>Stipend: ₹25,000/mo</span>
+                    <span>Status: Open</span>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
       </section>
 
       {/* ========== HOW IT WORKS ========== */}
-      <section className="relative py-24 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <Badge variant="secondary" className="mb-4 px-3 py-1 text-xs border border-primary/20">
-              How It Works
-            </Badge>
-            <h2 className="text-3xl md:text-4xl font-bold">
-              Your Journey in{" "}
-              <span className="gradient-text">4 Simple Steps</span>
+      <section className="border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+          <div className="max-w-xl mb-12">
+            <p className="text-xs font-mono text-muted-foreground mb-2">Workflow</p>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight">
+              Four steps from registration to placement
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {workflow.map((item, i) => (
-              <div key={i} className="relative group">
-                <Card className="glass border-white/5 hover-glow h-full transition-all duration-300">
-                  <CardContent className="p-6 text-center">
-                    <div className="text-4xl font-black gradient-text mb-3 opacity-50 group-hover:opacity-100 transition-opacity">
-                      {item.step}
-                    </div>
-                    <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground">{item.desc}</p>
-                  </CardContent>
-                </Card>
-                {i < 3 && (
-                  <div className="hidden md:block absolute top-1/2 -right-3 transform -translate-y-1/2 text-muted-foreground/30 text-2xl">
-                    →
-                  </div>
-                )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {workflow.map((item) => (
+              <div
+                key={item.step}
+                className="p-6 rounded-xl bg-card border border-border flex flex-col justify-between gap-4"
+              >
+                <span className="text-xs font-mono text-primary tabular">
+                  {item.step}
+                </span>
+                <div>
+                  <h3 className="text-base font-medium mb-1">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ========== FEATURES ========== */}
-      <section className="relative py-24 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <Badge variant="secondary" className="mb-4 px-3 py-1 text-xs border border-primary/20">
-              Features
-            </Badge>
-            <h2 className="text-3xl md:text-4xl font-bold">
-              Everything You Need to{" "}
-              <span className="gradient-text">Succeed</span>
+      {/* ========== CAPABILITIES ========== */}
+      <section className="border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+          <div className="max-w-xl mb-12">
+            <p className="text-xs font-mono text-muted-foreground mb-2">Platform</p>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight">
+              Tools for skill verification and recruitment
             </h2>
-            <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-              A comprehensive platform designed to bridge the gap between academic
-              skills and industry requirements.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, i) => (
-              <Card
-                key={i}
-                className="glass border-white/5 hover-glow group transition-all duration-300 cursor-default"
-              >
-                <CardContent className="p-6">
-                  <div className="text-3xl mb-4 group-hover:scale-110 transition-transform inline-block">
-                    {feature.icon}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+            {capabilities.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="flex items-start gap-4">
+                  <div className="w-9 h-9 rounded-lg bg-secondary border border-border flex items-center justify-center shrink-0 text-muted-foreground">
+                    <Icon className="size-4" strokeWidth={1.5} />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {feature.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
+                  <div>
+                    <h3 className="text-base font-medium mb-1">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ========== FOR STUDENTS & INDUSTRY ========== */}
-      <section className="relative py-24 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Student Card */}
-            <Card className="glass border-white/5 hover-glow overflow-hidden">
-              <CardContent className="p-8">
-                <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6">
-                  <span className="text-2xl">🎓</span>
+      <section className="border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+          <div className="grid md:grid-cols-2 gap-6">
+            <Card className="bg-card border-border">
+              <CardContent className="p-8 space-y-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-secondary border border-border flex items-center justify-center text-muted-foreground">
+                    <GraduationCap className="size-4" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="text-xl font-medium">For students</h3>
                 </div>
-                <h3 className="text-2xl font-bold mb-4">For Students</h3>
-                <ul className="space-y-3 text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    Take skill assessments and build your profile
+                <ul className="space-y-3 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2.5">
+                    <Check className="size-4 text-primary shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <span>Complete skill assessments and build a verified profile</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    Get matched to internships and jobs automatically
+                  <li className="flex items-start gap-2.5">
+                    <Check className="size-4 text-primary shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <span>View internships and jobs ranked by skill match</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    Track applications from applied to selected
+                  <li className="flex items-start gap-2.5">
+                    <Check className="size-4 text-primary shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <span>Track applications from submission to selection</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    Create a verified digital portfolio
+                  <li className="flex items-start gap-2.5">
+                    <Check className="size-4 text-primary shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <span>Maintain a printable digital portfolio of projects</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    Identify skill gaps and get learning recommendations
+                  <li className="flex items-start gap-2.5">
+                    <Check className="size-4 text-primary shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <span>Identify missing skills with program recommendations</span>
                   </li>
                 </ul>
-                <Link href="/register" className="mt-6 inline-block">
-                  <Button className="gradient-bg text-white">
-                    Join as Student →
-                  </Button>
-                </Link>
+                <div>
+                  <Link href="/register">
+                    <Button>
+                      Register as student
+                      <ArrowRight className="size-4" strokeWidth={1.5} />
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
 
-            {/* Industry Card */}
-            <Card className="glass border-white/5 hover-glow overflow-hidden">
-              <CardContent className="p-8">
-                <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-6">
-                  <span className="text-2xl">🏢</span>
+            <Card className="bg-card border-border">
+              <CardContent className="p-8 space-y-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-secondary border border-border flex items-center justify-center text-muted-foreground">
+                    <Building2 className="size-4" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="text-xl font-medium">For industry</h3>
                 </div>
-                <h3 className="text-2xl font-bold mb-4">For Industry</h3>
-                <ul className="space-y-3 text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    Post internships and job opportunities
+                <ul className="space-y-3 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2.5">
+                    <Check className="size-4 text-primary shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <span>Publish internships, fellowships, and full-time roles</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    View skill-matched student profiles
+                  <li className="flex items-start gap-2.5">
+                    <Check className="size-4 text-primary shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <span>Review applicants scored against required skills</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    Shortlist, interview, and select candidates
+                  <li className="flex items-start gap-2.5">
+                    <Check className="size-4 text-primary shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <span>Shortlist, schedule interviews, and record selections</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    Manage recruitment pipeline efficiently
+                  <li className="flex items-start gap-2.5">
+                    <Check className="size-4 text-primary shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <span>Manage active openings and applicant counts in one view</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">✓</span>
-                    Access a pool of skill-assessed talent
+                  <li className="flex items-start gap-2.5">
+                    <Check className="size-4 text-primary shrink-0 mt-0.5" strokeWidth={1.75} />
+                    <span>Connect with skill-assessed candidates across institutions</span>
                   </li>
                 </ul>
-                <Link href="/register" className="mt-6 inline-block">
-                  <Button variant="outline" className="border-primary/20 hover:bg-primary/5">
-                    Join as Industry →
-                  </Button>
-                </Link>
+                <div>
+                  <Link href="/register">
+                    <Button variant="outline">
+                      Register as industry
+                      <ArrowRight className="size-4" strokeWidth={1.5} />
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
           </div>
@@ -274,26 +330,25 @@ export default function LandingPage() {
       </section>
 
       {/* ========== CTA ========== */}
-      <section className="relative py-24 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="glass rounded-3xl p-12 hover-glow gradient-border">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ready to Bridge the{" "}
-              <span className="gradient-text">Skill Gap</span>?
-            </h2>
-            <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-              Join thousands of students and industry partners on India&apos;s most
-              intelligent academia-industry collaboration platform.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <section className="border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+          <div className="rounded-xl bg-card border border-border p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-tight">
+                Start with a student or industry account
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground">
+                Explore the skill assessment, opportunity matching, and applicant pipeline
+                with built-in demo accounts or a new profile.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link href="/register">
-                <Button size="lg" className="gradient-bg text-white text-lg px-8 hover:opacity-90 transition-opacity">
-                  Create Free Account
-                </Button>
+                <Button size="lg">Create account</Button>
               </Link>
               <Link href="/login">
-                <Button size="lg" variant="ghost" className="text-lg">
-                  Explore Demo →
+                <Button size="lg" variant="outline">
+                  Sign in
                 </Button>
               </Link>
             </div>
@@ -302,45 +357,64 @@ export default function LandingPage() {
       </section>
 
       {/* ========== FOOTER ========== */}
-      <footer className="border-t border-white/5 py-12 px-4">
-        <div className="max-w-6xl mx-auto">
+      <footer className="py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center text-white font-bold text-sm">
-                  A
+            <div className="md:col-span-2 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-md bg-primary text-primary-foreground flex items-center justify-center font-mono font-semibold text-xs">
+                  AP
                 </div>
-                <span className="font-bold text-lg">
-                  <span className="gradient-text">Academia</span>
-                  <span className="text-muted-foreground font-normal ml-1">Portal</span>
-                </span>
+                <span className="font-medium text-base">Academia Portal</span>
               </div>
-              <p className="text-sm text-muted-foreground max-w-sm">
-                A centralized platform for Academia–Industry collaboration,
-                empowering skill development, internships, and placements under the
-                Ministry of Ayush initiative.
+              <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
+                Centralized platform for academia–industry collaboration, skill mapping,
+                internships, and placements under the Ministry of Ayush initiative.
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-3 text-sm">Platform</h4>
+              <h4 className="font-medium mb-3 text-sm">Platform</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><Link href="/register" className="hover:text-foreground transition-colors">Skill Assessment</Link></li>
-                <li><Link href="/opportunities" className="hover:text-foreground transition-colors">Opportunities</Link></li>
-                <li><Link href="/register" className="hover:text-foreground transition-colors">Digital Portfolio</Link></li>
+                <li>
+                  <Link href="/student/assessment" className="hover:text-foreground transition-colors">
+                    Skill Assessment
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/opportunities" className="hover:text-foreground transition-colors">
+                    Opportunities
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/student/portfolio" className="hover:text-foreground transition-colors">
+                    Digital Portfolio
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-3 text-sm">Future Roadmap</h4>
+              <h4 className="font-medium mb-3 text-sm">Roadmap</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>Academician Portal</li>
-                <li>Institution Dashboard</li>
-                <li>AI Recommendations</li>
-                <li>Analytics & Reports</li>
+                <li>
+                  <Link href="/roadmap" className="hover:text-foreground transition-colors">
+                    Academician Portal
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/roadmap" className="hover:text-foreground transition-colors">
+                    Institution Dashboard
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/roadmap" className="hover:text-foreground transition-colors">
+                    Analytics & Reports
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
-          <div className="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-            <p>© 2026 Academia Portal. Built for SIH 2026 — Ministry of Ayush.</p>
+          <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+            <p>© 2026 Academia Portal · Ministry of Ayush initiative</p>
             <p>All India Institute of Ayurveda</p>
           </div>
         </div>
