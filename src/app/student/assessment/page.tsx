@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Target, Check, CheckCircle2, ArrowRight, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,10 +21,12 @@ export default function SkillAssessmentPage() {
 
   if (!user || !studentProfile) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <Card className="glass border-white/10 p-8 text-center">
-          <p className="text-muted-foreground mb-4">Please log in to take the assessment.</p>
-          <Button onClick={() => router.push("/login")} className="gradient-bg text-white">Sign In</Button>
+      <div className="min-h-[60vh] flex items-center justify-center px-4">
+        <Card className="bg-card border-border p-8 text-center max-w-md w-full">
+          <p className="text-sm text-muted-foreground mb-4">
+            Please sign in to take the assessment.
+          </p>
+          <Button onClick={() => router.push("/login")}>Sign in</Button>
         </Card>
       </div>
     );
@@ -41,9 +44,10 @@ export default function SkillAssessmentPage() {
     if (currentIndex < questions.length - 1) {
       setCurrentIndex((prev) => prev + 1);
     } else {
-      // Complete the assessment
       const result = processAssessment(answers, questions);
-      const allSkills = [...new Set([...studentProfile.skills, ...Object.keys(result.skillScores)])];
+      const allSkills = [
+        ...new Set([...studentProfile.skills, ...Object.keys(result.skillScores)]),
+      ];
       const mergedScores = { ...studentProfile.skillScores, ...result.skillScores };
 
       updateStudentProfile({
@@ -62,58 +66,65 @@ export default function SkillAssessmentPage() {
   // ============ PRE-START SCREEN ============
   if (!started) {
     return (
-      <div className="max-w-3xl mx-auto px-4 py-12 relative">
-        <div className="orb w-72 h-72 bg-indigo-600 -top-10 -right-20" />
-
-        <Card className="glass border-white/10 animate-scale-in overflow-hidden">
-          <div className="gradient-bg p-8 text-center text-white">
-            <span className="text-5xl mb-4 block">🎯</span>
-            <h1 className="text-3xl font-bold mb-2">Skill Assessment</h1>
-            <p className="opacity-80">Discover your strengths and identify skill gaps</p>
-          </div>
-          <CardContent className="p-8 space-y-6">
-            <div className="grid grid-cols-3 gap-4 text-center">
-              <div className="p-4 rounded-xl bg-secondary/30">
-                <div className="text-2xl font-bold gradient-text">{questions.length}</div>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+        <Card className="bg-card border-border animate-slide-up">
+          <CardHeader className="border-b border-border pb-6">
+            <div className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center text-primary mb-3">
+              <Target className="size-5" strokeWidth={1.5} />
+            </div>
+            <CardTitle className="text-2xl font-medium tracking-tight">
+              Skill assessment
+            </CardTitle>
+            <CardDescription>
+              Evaluate your technical, domain, and soft skills to generate a verified
+              profile
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="p-6 sm:p-8 space-y-6">
+            <div className="grid grid-cols-3 gap-4">
+              <div className="p-4 rounded-lg bg-secondary border border-border">
+                <div className="text-2xl font-mono font-medium tabular">
+                  {questions.length}
+                </div>
                 <div className="text-xs text-muted-foreground mt-1">Questions</div>
               </div>
-              <div className="p-4 rounded-xl bg-secondary/30">
-                <div className="text-2xl font-bold gradient-text">15</div>
+              <div className="p-4 rounded-lg bg-secondary border border-border">
+                <div className="text-2xl font-mono font-medium tabular">15</div>
                 <div className="text-xs text-muted-foreground mt-1">Minutes</div>
               </div>
-              <div className="p-4 rounded-xl bg-secondary/30">
-                <div className="text-2xl font-bold gradient-text">3</div>
+              <div className="p-4 rounded-lg bg-secondary border border-border">
+                <div className="text-2xl font-mono font-medium tabular">3</div>
                 <div className="text-xs text-muted-foreground mt-1">Categories</div>
               </div>
             </div>
 
-            <div className="space-y-3">
-              <h3 className="font-semibold">What&apos;s covered:</h3>
+            <div className="space-y-2.5">
+              <h3 className="text-sm font-medium">Covered areas</h3>
               <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary" className="bg-blue-500/10 text-blue-400 border-blue-500/10">
-                  Technical Skills
-                </Badge>
-                <Badge variant="secondary" className="bg-purple-500/10 text-purple-400 border-purple-500/10">
-                  Domain Knowledge (AYUSH)
-                </Badge>
-                <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/10">
-                  Soft Skills
-                </Badge>
+                <Badge variant="secondary">Technical skills</Badge>
+                <Badge variant="secondary">Domain knowledge (AYUSH)</Badge>
+                <Badge variant="secondary">Soft skills</Badge>
               </div>
             </div>
 
-            <div className="space-y-2 text-sm text-muted-foreground">
-              <p>✓ Multiple choice questions to test your knowledge</p>
-              <p>✓ Self-assessment ratings for practical skills</p>
-              <p>✓ Instant skill profile generation after completion</p>
-              <p>✓ Personalized job recommendations based on results</p>
-            </div>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li className="flex items-center gap-2">
+                <Check className="size-4 text-primary shrink-0" strokeWidth={1.75} />
+                <span>Multiple choice questions for core concepts</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="size-4 text-primary shrink-0" strokeWidth={1.75} />
+                <span>Self-assessment ratings for practical experience</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="size-4 text-primary shrink-0" strokeWidth={1.75} />
+                <span>Instant skill profile and opportunity matching</span>
+              </li>
+            </ul>
 
-            <Button
-              onClick={() => setStarted(true)}
-              className="w-full gradient-bg text-white text-lg py-6 hover:opacity-90 transition-opacity"
-            >
-              Start Assessment →
+            <Button onClick={() => setStarted(true)} size="lg" className="w-full">
+              Start assessment
+              <ArrowRight className="size-4" strokeWidth={1.5} />
             </Button>
           </CardContent>
         </Card>
@@ -124,71 +135,100 @@ export default function SkillAssessmentPage() {
   // ============ COMPLETED SCREEN ============
   if (completed) {
     const result = processAssessment(answers, questions);
+    const overall = Math.round(
+      Object.values(result.skillScores).reduce((a, b) => a + b, 0) /
+        Math.max(Object.values(result.skillScores).length, 1)
+    );
     return (
-      <div className="max-w-3xl mx-auto px-4 py-12 relative">
-        <div className="orb w-72 h-72 bg-emerald-600 -top-10 -right-20" />
-
-        <Card className="glass border-white/10 animate-scale-in overflow-hidden">
-          <div className="bg-gradient-to-r from-emerald-600 to-teal-600 p-8 text-center text-white">
-            <span className="text-5xl mb-4 block">🎉</span>
-            <h1 className="text-3xl font-bold mb-2">Assessment Complete!</h1>
-            <p className="opacity-80">Your skill profile has been updated</p>
-          </div>
-          <CardContent className="p-8 space-y-6">
-            {/* Overall Score */}
-            <div className="text-center p-6 rounded-xl bg-secondary/30">
-              <div className="text-5xl font-bold gradient-text mb-2">
-                {Math.round(Object.values(result.skillScores).reduce((a, b) => a + b, 0) / Math.max(Object.values(result.skillScores).length, 1))}%
-              </div>
-              <div className="text-sm text-muted-foreground">Overall Score</div>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+        <Card className="bg-card border-border animate-slide-up">
+          <CardHeader className="border-b border-border pb-6">
+            <div className="w-10 h-10 rounded-lg bg-primary/15 border border-primary/20 flex items-center justify-center text-primary mb-3">
+              <CheckCircle2 className="size-5" strokeWidth={1.5} />
             </div>
-
-            {/* Strengths & Gaps */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
-                <h3 className="font-semibold text-emerald-400 text-sm mb-2">💪 Strengths</h3>
-                <div className="flex flex-wrap gap-1">
-                  {result.strengths.length > 0 ? result.strengths.map((s) => (
-                    <Badge key={s} variant="secondary" className="text-[11px] bg-emerald-500/10 text-emerald-400">
-                      {s}
-                    </Badge>
-                  )) : <p className="text-xs text-muted-foreground">Complete more questions to identify strengths</p>}
-                </div>
+            <CardTitle className="text-2xl font-medium tracking-tight">
+              Assessment complete
+            </CardTitle>
+            <CardDescription>Your skill profile has been updated</CardDescription>
+          </CardHeader>
+          <CardContent className="p-6 sm:p-8 space-y-6">
+            <div className="p-6 rounded-lg bg-secondary border border-border flex items-center justify-between">
+              <div>
+                <p className="text-xs text-muted-foreground">Overall score</p>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Averaged across all evaluated skills
+                </p>
               </div>
-              <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10">
-                <h3 className="font-semibold text-amber-400 text-sm mb-2">📈 Areas to Improve</h3>
-                <div className="flex flex-wrap gap-1">
-                  {result.gaps.length > 0 ? result.gaps.map((s) => (
-                    <Badge key={s} variant="secondary" className="text-[11px] bg-amber-500/10 text-amber-400">
-                      {s}
-                    </Badge>
-                  )) : <p className="text-xs text-muted-foreground">Great job! No major gaps identified</p>}
-                </div>
+              <div className="text-4xl font-mono font-medium text-primary tabular">
+                {overall}%
               </div>
             </div>
 
-            {/* Skill Scores */}
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="p-4 rounded-lg bg-secondary/50 border border-border space-y-2.5">
+                <h3 className="text-xs font-medium text-foreground">Strengths</h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {result.strengths.length > 0 ? (
+                    result.strengths.map((s) => (
+                      <Badge
+                        key={s}
+                        variant="secondary"
+                        className="bg-primary/15 text-primary border-primary/20"
+                      >
+                        {s}
+                      </Badge>
+                    ))
+                  ) : (
+                    <p className="text-xs text-muted-foreground">
+                      Complete more questions to identify strengths
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="p-4 rounded-lg bg-secondary/50 border border-border space-y-2.5">
+                <h3 className="text-xs font-medium text-foreground">Areas to improve</h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {result.gaps.length > 0 ? (
+                    result.gaps.map((s) => (
+                      <Badge key={s} variant="secondary">
+                        {s}
+                      </Badge>
+                    ))
+                  ) : (
+                    <p className="text-xs text-muted-foreground">
+                      No major gaps identified
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+
             <div className="space-y-3">
-              <h3 className="font-semibold text-sm">Detailed Scores</h3>
+              <h3 className="text-sm font-medium">Detailed scores</h3>
               {Object.entries(result.skillScores).map(([skill, score]) => (
                 <div key={skill} className="flex items-center gap-3">
-                  <span className="text-sm w-28 truncate">{skill}</span>
+                  <span className="text-sm w-32 truncate">{skill}</span>
                   <div className="flex-1">
-                    <Progress value={score} className="h-2" />
+                    <Progress value={score} className="h-1.5" />
                   </div>
-                  <span className={`text-sm font-medium w-12 text-right ${score >= 60 ? "text-emerald-400" : "text-amber-400"}`}>
+                  <span className="text-xs font-mono tabular w-12 text-right text-muted-foreground">
                     {score}%
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="flex gap-3">
-              <Button onClick={() => router.push("/student/profile")} className="flex-1 gradient-bg text-white">
-                View Full Profile →
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <Button onClick={() => router.push("/student/profile")} className="flex-1">
+                View skill profile
+                <ArrowRight className="size-4" strokeWidth={1.5} />
               </Button>
-              <Button onClick={() => router.push("/opportunities")} variant="outline" className="flex-1 border-white/10">
-                Browse Jobs →
+              <Button
+                onClick={() => router.push("/opportunities")}
+                variant="outline"
+                className="flex-1"
+              >
+                Browse opportunities
               </Button>
             </div>
           </CardContent>
@@ -199,31 +239,29 @@ export default function SkillAssessmentPage() {
 
   // ============ QUESTION SCREEN ============
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8 relative">
-      <div className="orb w-64 h-64 bg-indigo-600 -top-10 -right-20" />
-
-      {/* Progress Header */}
-      <div className="mb-6 animate-fade-in">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
         <div className="flex items-center justify-between mb-2">
-          <Badge variant="secondary" className="text-xs capitalize bg-primary/5 border-primary/10">
+          <Badge variant="secondary" className="text-xs capitalize">
             {currentQ.category.replace("-", " ")}
           </Badge>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-xs font-mono text-muted-foreground tabular">
             {currentIndex + 1} / {questions.length}
           </span>
         </div>
-        <Progress value={progress} className="h-2" />
+        <Progress value={progress} className="h-1.5" />
       </div>
 
-      {/* Question Card */}
-      <Card className="glass border-white/10 animate-slide-up" key={currentQ.id}>
+      <Card className="bg-card border-border animate-fade-in" key={currentQ.id}>
         <CardHeader>
-          <div className="flex items-center gap-2 mb-2">
-            <Badge variant="secondary" className="text-xs bg-secondary/50">
+          <div className="mb-1">
+            <Badge variant="outline" className="text-xs">
               {currentQ.skill}
             </Badge>
           </div>
-          <CardTitle className="text-xl leading-relaxed">{currentQ.question}</CardTitle>
+          <CardTitle className="text-lg sm:text-xl font-medium leading-relaxed">
+            {currentQ.question}
+          </CardTitle>
           {currentQ.type === "rating" && (
             <CardDescription>1 = Beginner, 5 = Expert</CardDescription>
           )}
@@ -233,11 +271,12 @@ export default function SkillAssessmentPage() {
             currentQ.options.map((option) => (
               <button
                 key={option}
+                type="button"
                 onClick={() => handleAnswer(option)}
-                className={`w-full text-left p-4 rounded-xl border transition-all duration-200 ${
+                className={`w-full text-left p-4 rounded-lg border transition-colors ${
                   answers[currentQ.id] === option
                     ? "border-primary bg-primary/10 text-foreground"
-                    : "border-white/5 bg-secondary/20 hover:border-white/20 hover:bg-secondary/40 text-muted-foreground"
+                    : "border-border bg-secondary/40 hover:border-foreground/20 text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <span className="text-sm">{option}</span>
@@ -248,11 +287,12 @@ export default function SkillAssessmentPage() {
               {[1, 2, 3, 4, 5].map((rating) => (
                 <button
                   key={rating}
+                  type="button"
                   onClick={() => handleAnswer(String(rating))}
-                  className={`w-14 h-14 rounded-xl border-2 text-lg font-bold transition-all duration-200 ${
+                  className={`w-12 h-12 rounded-lg border text-base font-mono font-medium tabular transition-colors ${
                     answers[currentQ.id] === String(rating)
-                      ? "border-primary gradient-bg text-white scale-110"
-                      : "border-white/10 bg-secondary/20 hover:border-white/20 text-muted-foreground hover:scale-105"
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-secondary/40 hover:border-foreground/20 text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {rating}
@@ -261,22 +301,22 @@ export default function SkillAssessmentPage() {
             </div>
           )}
 
-          {/* Navigation */}
-          <div className="flex items-center justify-between pt-4">
+          <div className="flex items-center justify-between pt-4 border-t border-border">
             <Button
               variant="outline"
               onClick={handlePrev}
               disabled={currentIndex === 0}
-              className="border-white/10"
             >
-              ← Previous
+              <ArrowLeft className="size-4" strokeWidth={1.5} />
+              Previous
             </Button>
-            <Button
-              onClick={handleNext}
-              disabled={!answers[currentQ.id]}
-              className="gradient-bg text-white hover:opacity-90"
-            >
-              {currentIndex === questions.length - 1 ? "Complete ✓" : "Next →"}
+            <Button onClick={handleNext} disabled={!answers[currentQ.id]}>
+              {currentIndex === questions.length - 1 ? "Complete" : "Next"}
+              {currentIndex === questions.length - 1 ? (
+                <Check className="size-4" strokeWidth={1.5} />
+              ) : (
+                <ArrowRight className="size-4" strokeWidth={1.5} />
+              )}
             </Button>
           </div>
         </CardContent>

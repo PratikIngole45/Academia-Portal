@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Code2, Users, Stethoscope, Target, ArrowRight } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import Link from "next/link";
 
 export default function SkillProfilePage() {
   const { user, studentProfile } = useAuth();
@@ -15,129 +16,192 @@ export default function SkillProfilePage() {
 
   if (!user || !studentProfile) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <Card className="glass border-white/10 p-8 text-center">
-          <p className="text-muted-foreground mb-4">Please log in to view your profile.</p>
-          <Button onClick={() => router.push("/login")} className="gradient-bg text-white">Sign In</Button>
+      <div className="min-h-[60vh] flex items-center justify-center px-4">
+        <Card className="bg-card border-border p-8 text-center max-w-md w-full">
+          <p className="text-sm text-muted-foreground mb-4">
+            Please sign in to view your skill profile.
+          </p>
+          <Button onClick={() => router.push("/login")}>Sign in</Button>
         </Card>
       </div>
     );
   }
 
-  const skillEntries = Object.entries(studentProfile.skillScores).sort(([, a], [, b]) => b - a);
+  const skillEntries = Object.entries(studentProfile.skillScores).sort(
+    ([, a], [, b]) => b - a
+  );
   const strengths = skillEntries.filter(([, score]) => score >= 70);
   const moderate = skillEntries.filter(([, score]) => score >= 40 && score < 70);
   const gaps = skillEntries.filter(([, score]) => score < 40);
-  const avgScore = skillEntries.length > 0
-    ? Math.round(skillEntries.reduce((sum, [, s]) => sum + s, 0) / skillEntries.length)
-    : 0;
+  const avgScore =
+    skillEntries.length > 0
+      ? Math.round(
+          skillEntries.reduce((sum, [, s]) => sum + s, 0) / skillEntries.length
+        )
+      : 0;
 
-  // Group skills by category
-  const technicalSkills = ["JavaScript", "TypeScript", "Python", "Java", "C++", "React", "Next.js", "Node.js", "Express.js", "MongoDB", "SQL", "PostgreSQL", "Firebase", "AWS", "Docker", "Kubernetes", "Git", "REST APIs", "GraphQL", "HTML/CSS", "Tailwind CSS", "Flutter", "React Native", "Swift", "Machine Learning", "Data Science", "TensorFlow", "PyTorch", "Computer Vision", "NLP", "Deep Learning", "Data Analysis", "Figma", "UI/UX Design", "Adobe XD"];
-  const softSkills = ["Communication", "Leadership", "Problem Solving", "Teamwork", "Critical Thinking", "Time Management", "Adaptability"];
+  const technicalSkills = [
+    "JavaScript",
+    "TypeScript",
+    "Python",
+    "Java",
+    "C++",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "SQL",
+    "PostgreSQL",
+    "Firebase",
+    "AWS",
+    "Docker",
+    "Kubernetes",
+    "Git",
+    "REST APIs",
+    "GraphQL",
+    "HTML/CSS",
+    "Tailwind CSS",
+    "Flutter",
+    "React Native",
+    "Swift",
+    "Machine Learning",
+    "Data Science",
+    "TensorFlow",
+    "PyTorch",
+    "Computer Vision",
+    "NLP",
+    "Deep Learning",
+    "Data Analysis",
+    "Figma",
+    "UI/UX Design",
+    "Adobe XD",
+  ];
+  const softSkills = [
+    "Communication",
+    "Leadership",
+    "Problem Solving",
+    "Teamwork",
+    "Critical Thinking",
+    "Time Management",
+    "Adaptability",
+  ];
 
-  const techEntries = skillEntries.filter(([skill]) => technicalSkills.includes(skill));
+  const techEntries = skillEntries.filter(([skill]) =>
+    technicalSkills.includes(skill)
+  );
   const softEntries = skillEntries.filter(([skill]) => softSkills.includes(skill));
-  const domainEntries = skillEntries.filter(([skill]) => !technicalSkills.includes(skill) && !softSkills.includes(skill));
+  const domainEntries = skillEntries.filter(
+    ([skill]) => !technicalSkills.includes(skill) && !softSkills.includes(skill)
+  );
 
   if (skillEntries.length === 0) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-12 text-center">
-        <div className="glass rounded-2xl p-12 border-white/5 animate-scale-in">
-          <span className="text-6xl mb-6 block">🎯</span>
-          <h1 className="text-3xl font-bold mb-3">No Skill Profile Yet</h1>
-          <p className="text-muted-foreground mb-8 max-w-md mx-auto">
-            Complete the skill assessment to generate your comprehensive skill profile with strengths and gap analysis.
+        <Card className="bg-card border-border p-12 animate-fade-in">
+          <Target className="size-8 text-muted-foreground mx-auto mb-3" strokeWidth={1.5} />
+          <h1 className="text-2xl font-medium mb-2">No skill profile yet</h1>
+          <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
+            Complete the skill assessment to generate your profile with strengths and
+            gap analysis.
           </p>
           <Link href="/student/assessment">
-            <Button className="gradient-bg text-white text-lg px-8 py-6">
-              Take Skill Assessment →
+            <Button>
+              Take skill assessment
+              <ArrowRight className="size-4" strokeWidth={1.5} />
             </Button>
           </Link>
-        </div>
+        </Card>
       </div>
     );
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-6 relative">
-      <div className="orb w-64 h-64 bg-purple-600 -top-10 -right-20" />
-
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 animate-slide-up">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-border animate-slide-up">
         <div>
-          <h1 className="text-3xl font-bold">
-            <span className="gradient-text">Skill Profile</span>
+          <h1 className="text-2xl sm:text-3xl font-medium tracking-tight">
+            Skill profile
           </h1>
-          <p className="text-muted-foreground mt-1">{studentProfile.name} — {studentProfile.college || "Student"}</p>
+          <p className="text-sm text-muted-foreground mt-1">
+            {studentProfile.name} · {studentProfile.college || "Student"}
+          </p>
         </div>
         <div className="flex gap-3">
           <Link href="/student/assessment">
-            <Button variant="outline" className="border-white/10">
-              Retake Assessment
-            </Button>
+            <Button variant="outline">Retake assessment</Button>
           </Link>
           <Link href="/opportunities">
-            <Button className="gradient-bg text-white">
-              Find Matching Jobs →
+            <Button>
+              Find matching jobs
+              <ArrowRight className="size-4" strokeWidth={1.5} />
             </Button>
           </Link>
         </div>
       </div>
 
       {/* Overview Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 animate-slide-up stagger-1">
-        <Card className="glass border-white/5 hover-glow">
-          <CardContent className="p-5 text-center">
-            <div className="text-3xl font-bold gradient-text">{avgScore}%</div>
-            <div className="text-xs text-muted-foreground mt-1">Overall Score</div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 animate-fade-in">
+        <Card className="bg-card border-border">
+          <CardContent className="p-5">
+            <div className="text-xs text-muted-foreground">Overall score</div>
+            <div className="text-3xl font-mono font-medium text-primary mt-2 tabular">
+              {avgScore}%
+            </div>
           </CardContent>
         </Card>
-        <Card className="glass border-white/5 hover-glow">
-          <CardContent className="p-5 text-center">
-            <div className="text-3xl font-bold text-emerald-400">{strengths.length}</div>
-            <div className="text-xs text-muted-foreground mt-1">Strong Skills</div>
+        <Card className="bg-card border-border">
+          <CardContent className="p-5">
+            <div className="text-xs text-muted-foreground">Strong skills</div>
+            <div className="text-3xl font-mono font-medium mt-2 tabular">
+              {strengths.length}
+            </div>
           </CardContent>
         </Card>
-        <Card className="glass border-white/5 hover-glow">
-          <CardContent className="p-5 text-center">
-            <div className="text-3xl font-bold text-amber-400">{moderate.length}</div>
-            <div className="text-xs text-muted-foreground mt-1">Moderate</div>
+        <Card className="bg-card border-border">
+          <CardContent className="p-5">
+            <div className="text-xs text-muted-foreground">Moderate</div>
+            <div className="text-3xl font-mono font-medium mt-2 tabular">
+              {moderate.length}
+            </div>
           </CardContent>
         </Card>
-        <Card className="glass border-white/5 hover-glow">
-          <CardContent className="p-5 text-center">
-            <div className="text-3xl font-bold text-red-400">{gaps.length}</div>
-            <div className="text-xs text-muted-foreground mt-1">Skill Gaps</div>
+        <Card className="bg-card border-border">
+          <CardContent className="p-5">
+            <div className="text-xs text-muted-foreground">Skill gaps</div>
+            <div className="text-3xl font-mono font-medium mt-2 tabular">
+              {gaps.length}
+            </div>
           </CardContent>
         </Card>
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        {/* All Skills Bar Chart */}
-        <Card className="glass border-white/5 hover-glow md:col-span-2 animate-slide-up stagger-2">
+        {/* All Skills Overview */}
+        <Card className="bg-card border-border md:col-span-2">
           <CardHeader>
-            <CardTitle className="text-base">All Skills Overview</CardTitle>
+            <CardTitle className="text-base font-medium">All skills overview</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {skillEntries.map(([skill, score]) => (
-              <div key={skill} className="flex items-center gap-3">
-                <span className="text-sm w-36 truncate">{skill}</span>
-                <div className="flex-1 h-6 bg-secondary/30 rounded-full overflow-hidden relative">
+              <div key={skill} className="flex items-center gap-4">
+                <span className="text-sm w-40 truncate">{skill}</span>
+                <div className="flex-1 h-2 bg-secondary rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full transition-all duration-1000 ${
+                    className={`h-full rounded-full ${
                       score >= 70
-                        ? "bg-gradient-to-r from-emerald-500 to-emerald-400"
+                        ? "bg-primary"
                         : score >= 40
-                        ? "bg-gradient-to-r from-amber-500 to-amber-400"
-                        : "bg-gradient-to-r from-red-500 to-red-400"
+                        ? "bg-amber-500"
+                        : "bg-destructive"
                     }`}
                     style={{ width: `${score}%` }}
                   />
-                  <span className="absolute inset-0 flex items-center justify-end pr-2 text-xs font-medium">
-                    {score}%
-                  </span>
                 </div>
+                <span className="text-xs font-mono tabular w-10 text-right text-muted-foreground">
+                  {score}%
+                </span>
               </div>
             ))}
           </CardContent>
@@ -145,23 +209,20 @@ export default function SkillProfilePage() {
 
         {/* Technical Skills */}
         {techEntries.length > 0 && (
-          <Card className="glass border-white/5 hover-glow animate-slide-up stagger-3">
+          <Card className="bg-card border-border">
             <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <span className="text-lg">💻</span> Technical Skills
+              <CardTitle className="text-base font-medium flex items-center gap-2">
+                <Code2 className="size-4 text-muted-foreground" strokeWidth={1.5} />
+                Technical skills
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {techEntries.map(([skill, score]) => (
-                <div key={skill} className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Badge variant="secondary" className="text-xs">
-                      {skill}
-                    </Badge>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Progress value={score} className="w-24 h-2" />
-                    <span className={`text-xs font-medium w-10 text-right ${score >= 70 ? "text-emerald-400" : score >= 40 ? "text-amber-400" : "text-red-400"}`}>
+                <div key={skill} className="flex items-center justify-between gap-4">
+                  <span className="text-sm truncate">{skill}</span>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <Progress value={score} className="w-24 h-1.5" />
+                    <span className="text-xs font-mono tabular w-10 text-right text-muted-foreground">
                       {score}%
                     </span>
                   </div>
@@ -173,23 +234,20 @@ export default function SkillProfilePage() {
 
         {/* Soft Skills */}
         {softEntries.length > 0 && (
-          <Card className="glass border-white/5 hover-glow animate-slide-up stagger-4">
+          <Card className="bg-card border-border">
             <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <span className="text-lg">🧠</span> Soft Skills
+              <CardTitle className="text-base font-medium flex items-center gap-2">
+                <Users className="size-4 text-muted-foreground" strokeWidth={1.5} />
+                Soft skills
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {softEntries.map(([skill, score]) => (
-                <div key={skill} className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Badge variant="secondary" className="text-xs">
-                      {skill}
-                    </Badge>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Progress value={score} className="w-24 h-2" />
-                    <span className={`text-xs font-medium w-10 text-right ${score >= 70 ? "text-emerald-400" : score >= 40 ? "text-amber-400" : "text-red-400"}`}>
+                <div key={skill} className="flex items-center justify-between gap-4">
+                  <span className="text-sm truncate">{skill}</span>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <Progress value={score} className="w-24 h-1.5" />
+                    <span className="text-xs font-mono tabular w-10 text-right text-muted-foreground">
                       {score}%
                     </span>
                   </div>
@@ -201,19 +259,20 @@ export default function SkillProfilePage() {
 
         {/* Domain Skills */}
         {domainEntries.length > 0 && (
-          <Card className="glass border-white/5 hover-glow animate-slide-up stagger-5">
+          <Card className="bg-card border-border">
             <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <span className="text-lg">🌿</span> Domain Skills (AYUSH)
+              <CardTitle className="text-base font-medium flex items-center gap-2">
+                <Stethoscope className="size-4 text-muted-foreground" strokeWidth={1.5} />
+                Domain skills (AYUSH)
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {domainEntries.map(([skill, score]) => (
-                <div key={skill} className="flex items-center justify-between">
-                  <Badge variant="secondary" className="text-xs">{skill}</Badge>
-                  <div className="flex items-center gap-2">
-                    <Progress value={score} className="w-24 h-2" />
-                    <span className={`text-xs font-medium w-10 text-right ${score >= 70 ? "text-emerald-400" : score >= 40 ? "text-amber-400" : "text-red-400"}`}>
+                <div key={skill} className="flex items-center justify-between gap-4">
+                  <span className="text-sm truncate">{skill}</span>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <Progress value={score} className="w-24 h-1.5" />
+                    <span className="text-xs font-mono tabular w-10 text-right text-muted-foreground">
                       {score}%
                     </span>
                   </div>
@@ -224,16 +283,24 @@ export default function SkillProfilePage() {
         )}
 
         {/* Strengths & Gaps Summary */}
-        <Card className="glass border-white/5 hover-glow animate-slide-up stagger-5">
+        <Card className="bg-card border-border">
           <CardHeader>
-            <CardTitle className="text-base">Summary & Recommendations</CardTitle>
+            <CardTitle className="text-base font-medium">
+              Summary & recommendations
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <h4 className="text-sm font-medium text-emerald-400 mb-2">💪 Your Strengths</h4>
-              <div className="flex flex-wrap gap-1">
+              <h4 className="text-xs font-medium text-muted-foreground mb-2">
+                Strengths
+              </h4>
+              <div className="flex flex-wrap gap-1.5">
                 {strengths.map(([skill]) => (
-                  <Badge key={skill} variant="secondary" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/10 text-xs">
+                  <Badge
+                    key={skill}
+                    variant="secondary"
+                    className="bg-primary/15 text-primary border-primary/20 text-xs"
+                  >
                     {skill}
                   </Badge>
                 ))}
@@ -241,18 +308,21 @@ export default function SkillProfilePage() {
             </div>
             {gaps.length > 0 && (
               <div>
-                <h4 className="text-sm font-medium text-amber-400 mb-2">📈 Focus Areas</h4>
-                <div className="flex flex-wrap gap-1">
+                <h4 className="text-xs font-medium text-muted-foreground mb-2">
+                  Focus areas
+                </h4>
+                <div className="flex flex-wrap gap-1.5">
                   {gaps.map(([skill]) => (
-                    <Badge key={skill} variant="secondary" className="bg-amber-500/10 text-amber-400 border-amber-500/10 text-xs">
+                    <Badge key={skill} variant="secondary" className="text-xs">
                       {skill}
                     </Badge>
                   ))}
                 </div>
               </div>
             )}
-            <p className="text-xs text-muted-foreground">
-              Based on your profile, we recommend focusing on improving your weaker skills to unlock more job opportunities.
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Improve lower-scoring skills through the Skill Programs catalog to
+              increase match percentages on target roles.
             </p>
           </CardContent>
         </Card>

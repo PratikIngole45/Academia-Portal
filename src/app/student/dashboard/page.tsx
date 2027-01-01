@@ -2,14 +2,24 @@
 
 import React from "react";
 import Link from "next/link";
-import { useAuth } from "@/lib/auth-context";
 import { useRouter } from "next/navigation";
+import {
+  ArrowRight,
+  Target,
+  Briefcase,
+  FolderKanban,
+  FileText,
+  Check,
+  Circle,
+  MapPin,
+} from "lucide-react";
+import { useAuth } from "@/lib/auth-context";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { JOBS, APPLICATIONS } from "@/lib/data";
-import { getRecommendedJobs, getMatchLabel } from "@/lib/matching";
+import { getRecommendedJobs } from "@/lib/matching";
 
 export default function StudentDashboard() {
   const { user, studentProfile } = useAuth();
@@ -17,10 +27,12 @@ export default function StudentDashboard() {
 
   if (!user || !studentProfile) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <Card className="glass border-white/10 p-8 text-center">
-          <p className="text-muted-foreground mb-4">Please log in as a student to access the dashboard.</p>
-          <Button onClick={() => router.push("/login")} className="gradient-bg text-white">Sign In</Button>
+      <div className="min-h-[60vh] flex items-center justify-center px-4">
+        <Card className="bg-card border-border p-8 text-center max-w-md w-full">
+          <p className="text-sm text-muted-foreground mb-4">
+            Please sign in as a student to access the dashboard.
+          </p>
+          <Button onClick={() => router.push("/login")}>Sign in</Button>
         </Card>
       </div>
     );
@@ -31,97 +43,103 @@ export default function StudentDashboard() {
   const profileCompletion = calculateProfileCompletion(studentProfile);
 
   const stats = [
-    { label: "Applications", value: myApps.length, icon: "📄", color: "text-blue-400" },
-    { label: "Shortlisted", value: myApps.filter((a) => a.status === "shortlisted").length, icon: "⭐", color: "text-amber-400" },
-    { label: "Interviews", value: myApps.filter((a) => a.status === "interview").length, icon: "🎙️", color: "text-purple-400" },
-    { label: "Selected", value: myApps.filter((a) => a.status === "selected").length, icon: "🎉", color: "text-emerald-400" },
+    { label: "Applications", value: myApps.length },
+    { label: "Shortlisted", value: myApps.filter((a) => a.status === "shortlisted").length },
+    { label: "Interviews", value: myApps.filter((a) => a.status === "interview").length },
+    { label: "Selected", value: myApps.filter((a) => a.status === "selected").length },
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 space-y-8 relative">
-      <div className="orb w-64 h-64 bg-indigo-600 -top-10 -right-20" />
-
-      {/* Welcome Banner */}
-      <div className="glass rounded-2xl p-6 md:p-8 border border-white/5 animate-slide-up">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl md:text-3xl font-bold mb-1">
-              Welcome back, <span className="gradient-text">{studentProfile.name.split(" ")[0]}</span>! 👋
-            </h1>
-            <p className="text-muted-foreground">
-              {studentProfile.college || "Complete your profile to get started"}
-            </p>
-          </div>
-          {!studentProfile.assessmentCompleted && (
-            <Link href="/student/assessment">
-              <Button className="gradient-bg text-white hover:opacity-90 animate-glow">
-                Take Skill Assessment →
-              </Button>
-            </Link>
-          )}
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-border animate-slide-up">
+        <div>
+          <p className="text-xs font-mono text-muted-foreground">Student overview</p>
+          <h1 className="text-2xl sm:text-3xl font-medium tracking-tight mt-1">
+            {studentProfile.name}
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            {studentProfile.college || "Complete your profile to begin matching"}
+          </p>
         </div>
+        {!studentProfile.assessmentCompleted && (
+          <Link href="/student/assessment">
+            <Button>
+              Take skill assessment
+              <ArrowRight className="size-4" strokeWidth={1.5} />
+            </Button>
+          </Link>
+        )}
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 animate-slide-up stagger-1">
-        {stats.map((stat, i) => (
-          <Card key={i} className="glass border-white/5 hover-glow transition-all">
-            <CardContent className="p-5 text-center">
-              <span className="text-2xl">{stat.icon}</span>
-              <div className={`text-3xl font-bold mt-2 ${stat.color}`}>{stat.value}</div>
-              <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+      {/* Stats Grid (numbers only, tabular) */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 animate-fade-in">
+        {stats.map((stat) => (
+          <Card key={stat.label} className="bg-card border-border">
+            <CardContent className="p-5">
+              <div className="text-xs text-muted-foreground">{stat.label}</div>
+              <div className="text-3xl font-mono font-medium mt-2 tabular text-foreground">
+                {stat.value}
+              </div>
             </CardContent>
           </Card>
         ))}
       </div>
 
+      {/* Profile, Skills & Quick Actions */}
       <div className="grid md:grid-cols-3 gap-6">
         {/* Profile Completion */}
-        <Card className="glass border-white/5 hover-glow animate-slide-up stagger-2">
+        <Card className="bg-card border-border">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">Profile Completion</CardTitle>
+            <CardTitle className="text-base font-medium">Profile completion</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-3xl font-bold gradient-text">{profileCompletion}%</span>
-              <Badge variant={profileCompletion === 100 ? "default" : "secondary"} className={profileCompletion === 100 ? "bg-emerald-500/10 text-emerald-400" : ""}>
-                {profileCompletion === 100 ? "Complete" : "In Progress"}
+              <span className="text-3xl font-mono font-medium tabular text-primary">
+                {profileCompletion}%
+              </span>
+              <Badge variant="secondary" className="text-xs">
+                {profileCompletion === 100 ? "Complete" : "In progress"}
               </Badge>
             </div>
-            <Progress value={profileCompletion} className="h-2" />
-            <div className="space-y-2 text-sm">
+            <Progress value={profileCompletion} className="h-1.5" />
+            <div className="space-y-2 text-xs text-muted-foreground">
               {!studentProfile.college && (
-                <p className="text-muted-foreground flex items-center gap-2">
-                  <span className="text-amber-400">○</span> Add college details
+                <p className="flex items-center gap-2">
+                  <Circle className="size-3 shrink-0" strokeWidth={1.5} />
+                  Add college details
                 </p>
               )}
               {studentProfile.skills.length === 0 && (
-                <p className="text-muted-foreground flex items-center gap-2">
-                  <span className="text-amber-400">○</span> Complete skill assessment
+                <p className="flex items-center gap-2">
+                  <Circle className="size-3 shrink-0" strokeWidth={1.5} />
+                  Complete skill assessment
                 </p>
               )}
               {studentProfile.projects.length === 0 && (
-                <p className="text-muted-foreground flex items-center gap-2">
-                  <span className="text-amber-400">○</span> Add projects to portfolio
+                <p className="flex items-center gap-2">
+                  <Circle className="size-3 shrink-0" strokeWidth={1.5} />
+                  Add projects to portfolio
                 </p>
               )}
             </div>
-            <Link href="/student/portfolio">
-              <Button variant="outline" size="sm" className="w-full border-white/10 mt-2">
-                Edit Profile
+            <Link href="/student/portfolio" className="block pt-1">
+              <Button variant="outline" size="sm" className="w-full">
+                Edit portfolio
               </Button>
             </Link>
           </CardContent>
         </Card>
 
         {/* Skill Overview */}
-        <Card className="glass border-white/5 hover-glow animate-slide-up stagger-3">
+        <Card className="bg-card border-border">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base flex items-center justify-between">
-              Skills
+            <CardTitle className="text-base font-medium flex items-center justify-between">
+              <span>Skills</span>
               <Link href="/student/profile">
-                <Button variant="ghost" size="sm" className="text-xs text-primary">
-                  View All →
+                <Button variant="ghost" size="xs" className="text-primary">
+                  View all
+                  <ArrowRight className="size-3" strokeWidth={1.5} />
                 </Button>
               </Link>
             </CardTitle>
@@ -130,27 +148,29 @@ export default function StudentDashboard() {
             {studentProfile.skills.length > 0 ? (
               <div className="flex flex-wrap gap-2">
                 {studentProfile.skills.slice(0, 8).map((skill) => (
-                  <Badge key={skill} variant="secondary" className="bg-primary/5 border border-primary/10 text-xs">
-                    {skill}
+                  <Badge key={skill} variant="secondary" className="text-xs gap-1.5">
+                    <span>{skill}</span>
                     {studentProfile.skillScores[skill] && (
-                      <span className="ml-1 text-primary">{studentProfile.skillScores[skill]}%</span>
+                      <span className="font-mono text-primary tabular">
+                        {studentProfile.skillScores[skill]}%
+                      </span>
                     )}
                   </Badge>
                 ))}
                 {studentProfile.skills.length > 8 && (
-                  <Badge variant="secondary" className="text-xs">
-                    +{studentProfile.skills.length - 8} more
+                  <Badge variant="outline" className="text-xs font-mono tabular">
+                    +{studentProfile.skills.length - 8}
                   </Badge>
                 )}
               </div>
             ) : (
-              <div className="text-center py-6 text-muted-foreground">
-                <p className="text-3xl mb-2">🎯</p>
-                <p className="text-sm">Take the skill assessment to build your profile</p>
-                <Link href="/student/assessment" className="mt-3 inline-block">
-                  <Button size="sm" className="gradient-bg text-white text-xs">
-                    Start Assessment
-                  </Button>
+              <div className="text-center py-6 space-y-3">
+                <Target className="size-6 text-muted-foreground mx-auto" strokeWidth={1.5} />
+                <p className="text-sm text-muted-foreground">
+                  Take the skill assessment to build your profile
+                </p>
+                <Link href="/student/assessment" className="inline-block">
+                  <Button size="sm">Start assessment</Button>
                 </Link>
               </div>
             )}
@@ -158,29 +178,33 @@ export default function StudentDashboard() {
         </Card>
 
         {/* Quick Actions */}
-        <Card className="glass border-white/5 hover-glow animate-slide-up stagger-4">
+        <Card className="bg-card border-border">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">Quick Actions</CardTitle>
+            <CardTitle className="text-base font-medium">Quick links</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             <Link href="/student/assessment" className="block">
-              <Button variant="outline" className="w-full justify-start border-white/10 hover:bg-primary/5 text-sm">
-                🎯 Take Skill Assessment
+              <Button variant="outline" className="w-full justify-start">
+                <Target className="size-4 text-muted-foreground" strokeWidth={1.5} />
+                Skill assessment
               </Button>
             </Link>
             <Link href="/opportunities" className="block">
-              <Button variant="outline" className="w-full justify-start border-white/10 hover:bg-primary/5 text-sm">
-                💼 Browse Opportunities
+              <Button variant="outline" className="w-full justify-start">
+                <Briefcase className="size-4 text-muted-foreground" strokeWidth={1.5} />
+                Browse opportunities
               </Button>
             </Link>
             <Link href="/student/portfolio" className="block">
-              <Button variant="outline" className="w-full justify-start border-white/10 hover:bg-primary/5 text-sm">
-                📊 Edit Portfolio
+              <Button variant="outline" className="w-full justify-start">
+                <FolderKanban className="size-4 text-muted-foreground" strokeWidth={1.5} />
+                Edit portfolio
               </Button>
             </Link>
             <Link href="/student/applications" className="block">
-              <Button variant="outline" className="w-full justify-start border-white/10 hover:bg-primary/5 text-sm">
-                📄 Track Applications
+              <Button variant="outline" className="w-full justify-start">
+                <FileText className="size-4 text-muted-foreground" strokeWidth={1.5} />
+                Track applications
               </Button>
             </Link>
           </CardContent>
@@ -188,55 +212,76 @@ export default function StudentDashboard() {
       </div>
 
       {/* Recommended Jobs */}
-      <div className="animate-slide-up stagger-5">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold">Recommended For You</h2>
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-medium">Recommended opportunities</h2>
           <Link href="/opportunities">
-            <Button variant="ghost" size="sm" className="text-primary text-sm">
-              View All →
+            <Button variant="ghost" size="sm" className="text-primary">
+              View all
+              <ArrowRight className="size-4" strokeWidth={1.5} />
             </Button>
           </Link>
         </div>
         <div className="grid md:grid-cols-3 gap-4">
-          {recommended.map(({ job, matchScore, matchedSkills }) => {
-            const match = getMatchLabel(matchScore);
-            return (
-              <Link key={job.id} href={`/opportunities/${job.id}`}>
-                <Card className="glass border-white/5 hover-glow transition-all cursor-pointer h-full">
-                  <CardContent className="p-5">
-                    <div className="flex items-start justify-between mb-3">
-                      <div className="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center text-white font-bold text-sm">
+          {recommended.map(({ job, matchScore, matchedSkills }) => (
+            <Link key={job.id} href={`/opportunities/${job.id}`} className="block h-full">
+              <Card className="bg-card border-border hover:border-foreground/20 transition-colors cursor-pointer h-full">
+                <CardContent className="p-5 flex flex-col justify-between h-full gap-4">
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between">
+                      <div className="w-9 h-9 rounded-lg bg-secondary border border-border flex items-center justify-center text-foreground font-mono font-medium text-sm">
                         {job.companyName.charAt(0)}
                       </div>
-                      <Badge className={`${match.bgColor} ${match.color} border-0 text-xs`}>
-                        {matchScore}% Match
-                      </Badge>
+                      <span className="text-xs font-mono font-medium text-primary tabular">
+                        {matchScore}% match
+                      </span>
                     </div>
-                    <h3 className="font-semibold text-sm mb-1">{job.title}</h3>
-                    <p className="text-xs text-muted-foreground mb-3">{job.companyName}</p>
-                    <div className="flex flex-wrap gap-1 mb-3">
+                    <div>
+                      <h3 className="font-medium text-sm">{job.title}</h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {job.companyName}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
                       {matchedSkills.slice(0, 3).map((s) => (
-                        <Badge key={s} variant="secondary" className="text-[10px] bg-emerald-500/5 text-emerald-400 border-emerald-500/10">
-                          ✓ {s}
+                        <Badge
+                          key={s}
+                          variant="secondary"
+                          className="text-xs bg-primary/15 text-primary border-primary/20"
+                        >
+                          <Check className="size-3" strokeWidth={2} />
+                          {s}
                         </Badge>
                       ))}
                     </div>
-                    <div className="flex items-center justify-between text-xs text-muted-foreground">
-                      <span>{job.location}</span>
-                      <Badge variant="secondary" className="text-[10px]">{job.type}</Badge>
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            );
-          })}
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-3 border-t border-border">
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="size-3" strokeWidth={1.5} />
+                      {job.location}
+                    </span>
+                    <Badge variant="secondary" className="text-xs capitalize">
+                      {job.type}
+                    </Badge>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
         </div>
       </div>
     </div>
   );
 }
 
-function calculateProfileCompletion(profile: { name: string; college: string; skills: string[]; projects: { id: string }[]; bio: string; assessmentCompleted: boolean }): number {
+function calculateProfileCompletion(profile: {
+  name: string;
+  college: string;
+  skills: string[];
+  projects: { id: string }[];
+  bio: string;
+  assessmentCompleted: boolean;
+}): number {
   let score = 0;
   if (profile.name) score += 15;
   if (profile.college) score += 15;

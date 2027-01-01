@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
+import { LogOut } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -28,41 +29,39 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8 space-y-6 relative">
-      <div className="orb w-64 h-64 bg-indigo-600 -top-10 -right-20" />
-
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <div className="animate-slide-up">
-        <h1 className="text-3xl font-bold">
-          <span className="gradient-text">Settings</span>
-        </h1>
-        <p className="text-muted-foreground mt-1">Manage your account preferences</p>
+        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight">Settings</h1>
+        <p className="text-sm text-muted-foreground mt-1">
+          Account details and session preferences
+        </p>
       </div>
 
       {/* Account */}
-      <Card className="glass border-white/5 animate-slide-up stagger-1">
+      <Card className="bg-card border-border animate-fade-in">
         <CardHeader>
-          <CardTitle className="text-base">Account</CardTitle>
-          <CardDescription>Your account information</CardDescription>
+          <CardTitle className="text-base font-medium">Account</CardTitle>
+          <CardDescription>Signed-in profile information</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium">Name</p>
-              <p className="text-sm text-muted-foreground">{user.displayName}</p>
+              <p className="text-xs text-muted-foreground">Name</p>
+              <p className="text-sm font-medium mt-0.5">{user.displayName}</p>
             </div>
           </div>
-          <Separator className="bg-white/5" />
+          <Separator className="bg-border" />
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium">Email</p>
-              <p className="text-sm text-muted-foreground">{user.email}</p>
+              <p className="text-xs text-muted-foreground">Email</p>
+              <p className="text-sm font-medium mt-0.5">{user.email}</p>
             </div>
           </div>
-          <Separator className="bg-white/5" />
+          <Separator className="bg-border" />
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium">Role</p>
-              <Badge className="mt-1 gradient-bg text-white border-0 capitalize">
+              <p className="text-xs text-muted-foreground">Role</p>
+              <Badge variant="secondary" className="mt-1">
                 {user.role === "industry" ? "Industry Partner" : "Student"}
               </Badge>
             </div>
@@ -71,47 +70,50 @@ export default function SettingsPage() {
       </Card>
 
       {/* Appearance */}
-      <Card className="glass border-white/5 animate-slide-up stagger-2">
+      <Card className="bg-card border-border animate-fade-in">
         <CardHeader>
-          <CardTitle className="text-base">Appearance</CardTitle>
-          <CardDescription>Customize the look and feel</CardDescription>
+          <CardTitle className="text-base font-medium">Appearance</CardTitle>
+          <CardDescription>Interface theme configuration</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-medium">Theme</p>
-              <p className="text-xs text-muted-foreground">Currently using dark mode</p>
+              <p className="text-xs text-muted-foreground">Graphite dark mode</p>
             </div>
-            <Badge variant="secondary">Dark Mode</Badge>
+            <Badge variant="secondary" className="font-mono text-xs">
+              Dark
+            </Badge>
           </div>
         </CardContent>
       </Card>
 
       {/* About */}
-      <Card className="glass border-white/5 animate-slide-up stagger-3">
+      <Card className="bg-card border-border animate-fade-in">
         <CardHeader>
-          <CardTitle className="text-base">About</CardTitle>
+          <CardTitle className="text-base font-medium">About</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
-          <p><span className="text-foreground font-medium">Academia Portal</span> — v1.0.0</p>
-          <p>Built for Smart India Hackathon 2026</p>
-          <p>Problem Statement #26044 — Ministry of Ayush</p>
+        <CardContent className="space-y-1.5 text-sm text-muted-foreground">
+          <p>
+            <span className="text-foreground font-medium">Academia Portal</span> — v1.0.0
+          </p>
+          <p>Ministry of Ayush initiative</p>
           <p>All India Institute of Ayurveda</p>
         </CardContent>
       </Card>
 
-      {/* Danger Zone */}
-      <Card className="glass border-red-500/10 animate-slide-up stagger-4">
+      {/* Session */}
+      <Card className="bg-card border-border animate-fade-in">
         <CardHeader>
-          <CardTitle className="text-base text-red-400">Danger Zone</CardTitle>
+          <CardTitle className="text-base font-medium">Session</CardTitle>
         </CardHeader>
         <CardContent>
           <Button
-            variant="outline"
+            variant="destructive"
             onClick={handleLogout}
-            className="border-red-500/20 text-red-400 hover:bg-red-500/10"
           >
-            Sign Out
+            <LogOut className="size-4" strokeWidth={1.5} />
+            Sign out
           </Button>
         </CardContent>
       </Card>

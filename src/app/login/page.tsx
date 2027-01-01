@@ -3,12 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { GraduationCap, Building2 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import { UserRole } from "@/lib/types";
 
 export default function LoginPage() {
@@ -23,7 +23,11 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
     try {
-      await login(email || (role === "student" ? "aarav.sharma@email.com" : "hr@technova.com"), password, role);
+      await login(
+        email || (role === "student" ? "aarav.sharma@email.com" : "hr@technova.com"),
+        password,
+        role
+      );
       router.push(role === "student" ? "/student/dashboard" : "/industry/dashboard");
     } catch {
       setError("Login failed. Please try again.");
@@ -45,41 +49,41 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 relative">
-      {/* Background */}
-      <div className="orb w-80 h-80 bg-indigo-600 -top-20 -left-20" />
-      <div className="orb w-64 h-64 bg-purple-600 bottom-0 right-0" />
-
-      <Card className="w-full max-w-md glass border-white/10 animate-scale-in">
+    <div className="min-h-[calc(100vh-3.5rem)] flex items-center justify-center px-4 py-12">
+      <Card className="w-full max-w-md bg-card border-border animate-slide-up">
         <CardHeader className="text-center pb-2">
-          <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">
-            A
+          <div className="w-10 h-10 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-mono font-semibold text-sm mx-auto mb-3">
+            AP
           </div>
-          <CardTitle className="text-2xl">Welcome Back</CardTitle>
-          <CardDescription>Sign in to your Academia Portal account</CardDescription>
+          <CardTitle className="text-xl font-medium">Sign in to Academia Portal</CardTitle>
+          <CardDescription>Choose your role and enter your credentials</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           {/* Role Toggle */}
-          <div className="flex rounded-xl bg-secondary/50 p-1 mb-6">
+          <div className="grid grid-cols-2 rounded-lg bg-secondary p-1 mb-6 border border-border">
             <button
+              type="button"
               onClick={() => setRole("student")}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
+              className={`h-8 rounded-md text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors ${
                 role === "student"
-                  ? "gradient-bg text-white shadow-md"
+                  ? "bg-card text-foreground border border-border"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              🎓 Student
+              <GraduationCap className="size-4" strokeWidth={1.5} />
+              Student
             </button>
             <button
+              type="button"
               onClick={() => setRole("industry")}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
+              className={`h-8 rounded-md text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors ${
                 role === "industry"
-                  ? "gradient-bg text-white shadow-md"
+                  ? "bg-card text-foreground border border-border"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              🏢 Industry
+              <Building2 className="size-4" strokeWidth={1.5} />
+              Industry
             </button>
           </div>
 
@@ -92,7 +96,6 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="bg-white/5 border-white/10"
                 placeholder="name@example.com"
               />
             </div>
@@ -104,80 +107,46 @@ export default function LoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="bg-white/5 border-white/10"
               />
             </div>
 
-            {error && (
-              <p className="text-sm text-destructive">{error}</p>
-            )}
+            {error && <p className="text-sm text-destructive">{error}</p>}
 
-            <Button
-              type="submit"
-              className="w-full gradient-bg text-white hover:opacity-90 transition-opacity"
-              disabled={isLoading}
-            >
-              {isLoading ? "Signing in..." : "Sign In"}
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? "Signing in..." : "Sign in"}
             </Button>
           </form>
 
-          {/* 
-          <div className="mt-8 pt-6 border-t border-white/10">
-            <p className="text-sm text-muted-foreground text-center mb-4">Other Portal Access</p>
-            <div className="grid grid-cols-2 gap-3">
-              <Link href="/roadmap" className="w-full">
-                <Button variant="outline" className="w-full border-white/10 text-xs">
-                  👨‍🏫 Academician Login
-                </Button>
-              </Link>
-              <Link href="/roadmap" className="w-full">
-                <Button variant="outline" className="w-full border-white/10 text-xs">
-                  🏛️ Institution Login
-                </Button>
-              </Link>
-            </div>
-          </div>
-          */}
-
-          <p className="text-center text-sm text-muted-foreground mt-6">
-            Don&apos;t have an account?{" "}
-            <Link href="/register" className="text-primary hover:underline">
-              Register here
-            </Link>
-          </p>
-
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-white/10" />
+              <div className="w-full border-t border-border" />
             </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-card px-2 text-muted-foreground">Quick Demo</span>
+            <div className="relative flex justify-center text-xs">
+              <span className="bg-card px-2 text-muted-foreground">Demo accounts</span>
             </div>
           </div>
 
           {/* Demo Login Buttons */}
           <div className="grid grid-cols-2 gap-3">
             <Button
+              type="button"
               variant="outline"
-              className="border-blue-500/20 hover:bg-blue-500/10 text-sm"
+              className="text-sm"
               onClick={() => handleDemoLogin("student")}
               disabled={isLoading}
             >
-              <Badge variant="secondary" className="mr-2 bg-blue-500/10 text-blue-400">
-                Demo
-              </Badge>
-              Student
+              <GraduationCap className="size-4 text-muted-foreground" strokeWidth={1.5} />
+              Student demo
             </Button>
             <Button
+              type="button"
               variant="outline"
-              className="border-purple-500/20 hover:bg-purple-500/10 text-sm"
+              className="text-sm"
               onClick={() => handleDemoLogin("industry")}
               disabled={isLoading}
             >
-              <Badge variant="secondary" className="mr-2 bg-purple-500/10 text-purple-400">
-                Demo
-              </Badge>
-              Industry
+              <Building2 className="size-4 text-muted-foreground" strokeWidth={1.5} />
+              Industry demo
             </Button>
           </div>
 
