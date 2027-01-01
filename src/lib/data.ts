@@ -485,6 +485,12 @@ export const STUDENTS: StudentProfile[] = studentNames.map((name, i) => {
     skillScores,
     projects: [
       {
+        id: `proj-${i}-academia`,
+        title: "Academia-Industry Collaboration Portal",
+        description: "A centralized platform connecting students, industries, and academicians for skill mapping, internships, and placements. Built for Smart India Hackathon.",
+        technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts"],
+      },
+      {
         id: `proj-${i}-1`,
         title: `${skills[0] || "Tech"} Project`,
         description: `A project built using ${skills.slice(0, 2).join(" and ")}`,
